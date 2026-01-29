@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Loan Solutions | Nexus Properties</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nexus: {
+                            black: '#050505',
+                            dark: '#121212',
+                            card: '#1A1A1A',
+                            green: '#10B981',
+                            gray: '#A1A1AA'
+                        }
+                    },
+                    fontFamily: {
+                        head: ['"Space Grotesk"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass { background: rgba(26, 26, 26, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .ticker-wrap { width: 100%; overflow: hidden; white-space: nowrap; box-sizing: border-box; }
+        .ticker { display: inline-block; padding-left: 100%; animation: ticker 25s linear infinite; }
+        @keyframes ticker { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-100%, 0, 0); } }
+        /* Custom Range Slider */
+        input[type=range] { -webkit-appearance: none; background: transparent; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 16px; width: 16px; border-radius: 50%; background: #10B981; cursor: pointer; margin-top: -6px; }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cursor: pointer; background: #333; border-radius: 2px; }
+        .doc-active { background-color: #10B981; color: black; font-weight: bold; }
+        .doc-inactive { border: 1px solid #333; color: #A1A1AA; }
+    </style>
+</head>
+<body class="bg-nexus-black text-white font-body antialiased">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 border-b border-white/5 bg-nexus-black/90 backdrop-blur-md">
+        <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 bg-nexus-green rounded-full flex items-center justify-center text-black font-bold text-xl">
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+                <span class="font-head font-bold text-2xl tracking-tight">NEXUS<span class="text-nexus-green">.</span></span>
+            </a>
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-medium text-nexus-gray">
+                <li><a href="index.html" class="hover:text-nexus-green transition">Home</a></li>
+                <li><a href="search.html" class="hover:text-nexus-green transition">Properties</a></li>
+                <li><a href="projects.html" class="hover:text-nexus-green transition">New Projects</a></li>
+                <li><a href="sell.html" class="hover:text-nexus-green transition">Sell Land</a></li>
+                <li><a href="legal.html" class="hover:text-nexus-green transition">Legal</a></li>
+                <li><a href="loan.html" class="text-nexus-green border-b border-nexus-green pb-1">Home Loan</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <a href="#eligibility" class="text-sm font-bold border border-white/20 px-4 py-2 rounded-lg hover:border-nexus-green hover:text-nexus-green transition">Check Eligibility</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-16 px-6 bg-nexus-dark border-b border-white/5">
+        <div class="max-w-[1200px] mx-auto text-center relative z-10">
+            <span class="text-nexus-green text-xs font-bold uppercase tracking-[0.3em] mb-4 block">Finance Partner</span>
+            <h1 class="font-head text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                Fund Your <br> Dream <span class="text-nexus-green">Address.</span>
+            </h1>
+            <p class="text-nexus-gray max-w-2xl mx-auto text-lg mb-10">
+                Nexus simplifies home financing. We compare rates from 15+ banks and NBFCs to get you the lowest EMI and fastest processing.
+            </p>
+            <div class="flex justify-center gap-4">
+                <a href="#calculator" class="bg-nexus-green text-black px-8 py-3 rounded-full font-bold hover:bg-white transition">Calculate EMI</a>
+                <a href="#roadmap" class="border border-white/20 text-white px-8 py-3 rounded-full font-bold hover:border-nexus-green hover:text-nexus-green transition">The Process</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="bg-nexus-card border-b border-white/5 py-3 overflow-hidden">
+        <div class="ticker-wrap">
+            <div class="ticker font-head text-sm font-bold uppercase text-nexus-gray">
+                <span class="mr-12">DBBL Home Loan: <span class="text-white">8.5%</span></span>
+                <span class="mr-12">IDLC Finance: <span class="text-white">8.9%</span></span>
+                <span class="mr-12">City Bank: <span class="text-white">8.75%</span></span>
+                <span class="mr-12">BRAC Bank: <span class="text-white">9.0%</span></span>
+                <span class="mr-12">Standard Chartered: <span class="text-white">8.25%</span></span>
+                <span class="mr-12">Prime Bank: <span class="text-white">8.8%</span></span>
+                <span class="mr-12 text-nexus-green">|</span>
+                <span class="mr-12">DBBL Home Loan: <span class="text-white">8.5%</span></span>
+                <span class="mr-12">IDLC Finance: <span class="text-white">8.9%</span></span>
+            </div>
+        </div>
+    </div>
+
+    <section class="py-16 px-6 bg-nexus-black">
+        <div class="max-w-[1400px] mx-auto text-center">
+            <p class="text-xs text-nexus-gray uppercase tracking-widest mb-10">Trusted Banking Partners</p>
+            <div class="flex flex-wrap justify-center gap-12 md:gap-20 opacity-50 grayscale hover:grayscale-0 transition duration-500">
+                <div class="flex items-center gap-2 text-2xl font-bold"><i class="fa-solid fa-building-columns text-nexus-green"></i> DBBL</div>
+                <div class="flex items-center gap-2 text-2xl font-bold"><i class="fa-solid fa-landmark text-nexus-green"></i> IDLC</div>
+                <div class="flex items-center gap-2 text-2xl font-bold"><i class="fa-solid fa-coins text-nexus-green"></i> BRAC</div>
+                <div class="flex items-center gap-2 text-2xl font-bold"><i class="fa-solid fa-money-check-dollar text-nexus-green"></i> CITY</div>
+                <div class="flex items-center gap-2 text-2xl font-bold"><i class="fa-solid fa-vault text-nexus-green"></i> SCB</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculator" class="py-24 px-6 bg-nexus-dark">
+        <div class="max-w-[1000px] mx-auto bg-nexus-card border border-white/10 rounded-3xl p-10 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-nexus-green/5 rounded-full blur-3xl -z-0"></div>
+            
+            <h2 class="font-head text-3xl font-bold mb-8 text-center relative z-10">Smart EMI Estimator</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 relative z-10">
+                <div class="space-y-8">
+                    <div>
+                        <div class="flex justify-between mb-4">
+                            <label class="text-sm font-bold text-white">Loan Amount</label>
+                            <span class="text-nexus-green font-bold" id="amtDisplay">৳ 50 Lac</span>
+                        </div>
+                        <input type="range" id="loanAmt" min="1000000" max="20000000" step="500000" value="5000000" class="w-full">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between mb-4">
+                            <label class="text-sm font-bold text-white">Interest Rate</label>
+                            <span class="text-nexus-green font-bold" id="rateDisplay">9%</span>
+                        </div>
+                        <input type="range" id="interestRate" min="5" max="15" step="0.5" value="9" class="w-full">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between mb-4">
+                            <label class="text-sm font-bold text-white">Loan Tenure</label>
+                            <span class="text-nexus-green font-bold" id="tenureDisplay">20 Years</span>
+                        </div>
+                        <input type="range" id="loanTenure" min="5" max="25" step="1" value="20" class="w-full">
+                    </div>
+                </div>
+
+                <div class="bg-nexus-black rounded-2xl p-8 flex flex-col justify-center items-center border border-white/5">
+                    <div class="w-32 h-32 rounded-full border-4 border-nexus-green flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(16,185,129,0.3)]">
+                        <i class="fa-solid fa-calculator text-4xl text-white"></i>
+                    </div>
+                    <p class="text-nexus-gray text-xs uppercase tracking-widest mb-2">Monthly Installment</p>
+                    <h3 class="font-head text-4xl font-bold text-white mb-2" id="emiOutput">৳ 44,986</h3>
+                    <p class="text-xs text-nexus-gray mt-4">Total Interest: <span class="text-white" id="totalInterest">৳ 57.9 Lac</span></p>
+                    <p class="text-xs text-nexus-gray">Total Payable: <span class="text-white" id="totalPayable">৳ 1.07 Cr</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="eligibility" class="py-24 px-6 bg-nexus-black border-t border-white/5">
+        <div class="max-w-[800px] mx-auto text-center">
+            <h2 class="font-head text-3xl font-bold mb-4">Are you eligible?</h2>
+            <p class="text-nexus-gray mb-10">Quick check based on Bangladesh Bank's Debt-Burden Ratio (DBR) guidelines.</p>
+            
+            <div class="bg-nexus-dark p-8 rounded-2xl border border-white/10 text-left">
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-xs font-bold text-nexus-gray uppercase mb-2">Monthly Income (BDT)</label>
+                        <input type="number" id="monthlyIncome" class="w-full bg-nexus-black border border-white/10 rounded-lg p-3 text-white focus:border-nexus-green outline-none" placeholder="e.g. 100000">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-nexus-gray uppercase mb-2">Existing EMIs (If any)</label>
+                        <input type="number" id="existingEmi" class="w-full bg-nexus-black border border-white/10 rounded-lg p-3 text-white focus:border-nexus-green outline-none" placeholder="e.g. 15000">
+                    </div>
+                </div>
+                <button onclick="checkEligibility()" class="w-full bg-white text-black font-bold py-3 rounded-lg hover:bg-nexus-green transition">Check Status</button>
+                
+                <div id="eligibilityResult" class="mt-6 p-4 rounded-lg hidden">
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-dark">
+        <div class="max-w-[1000px] mx-auto">
+            <h2 class="font-head text-3xl font-bold mb-10 text-center">Document Checklist</h2>
+            
+            <div class="flex justify-center gap-4 mb-10">
+                <button onclick="switchTab('salaried')" class="px-6 py-2 rounded-full text-sm transition doc-active" id="btn-salaried">Salaried Person</button>
+                <button onclick="switchTab('business')" class="px-6 py-2 rounded-full text-sm transition doc-inactive" id="btn-business">Business Owner</button>
+                <button onclick="switchTab('expat')" class="px-6 py-2 rounded-full text-sm transition doc-inactive" id="btn-expat">Expatriate (NRB)</button>
+            </div>
+
+            <div id="content-salaried" class="grid md:grid-cols-2 gap-4">
+                <div class="p-4 bg-nexus-card rounded-lg border border-white/5 flex items-center gap-3"><i class="fa-solid fa-id-card text-nexus-green"></i> NID Copy & Photos</div>
+                <div class="p-4 bg-nexus-card rounded-lg border border-white/5 flex items-center gap-3"><i class="fa-solid fa-file-invoice-dollar text-nexus-green"></i> Salary Certificate</div>
+                <div class="p-4 bg-nexus-card rounded-lg border border-white/5 flex items-center gap-3"><i class="fa-solid fa-building-columns text-nexus-green"></i> Bank Statement (6 Months)</div>
+                <div class="p-4 bg-nexus-card rounded-lg border border-white/5 flex items-center gap-3"><i class="fa-solid fa-file-contract text-nexus-green"></i> E-TIN Certificate</div>
+            </div>
+
+            <div id="content-business" class="hidden grid md:grid-cols-2 gap-4">
+                <div class="p-4 bg-nexus-card rounded-lg border border-white/5 flex items-center gap-3"><i class="fa-solid fa-briefcase text-nexus-green"></i> Trade License (3 Years)</div>
+                <div class="p-4 bg-nexus-card rounded-lg border border-white/5 flex items-center gap-3"><i class="fa-solid fa-building-columns text-nexus-green"></i> Bank Statement (12 Months)</div>
+                <div class="p-4 bg-nexus-card rounded-lg border border-white/5 flex items-center gap-3"><i class="fa-solid fa-file-contract text-nexus-green"></i> Partnership Deed / MOA</div>
+                <div class="p-4 bg-nexus-card rounded-lg border border-white/5 flex items-center gap-3"><i class="fa-solid fa-receipt text-nexus-green"></i> Tax Return Acknowledgment</div>
+            </div>
+
+            <div id="content-expat" class="hidden grid md:grid-cols-2 gap-4">
+                <div class="p-4 bg-nexus-card rounded-lg border border-white/5 flex items-center gap-3"><i class="fa-solid fa-passport text-nexus-green"></i> Valid Passport & Visa</div>
+                <div class="p-4 bg-nexus-card rounded-lg border border-white/5 flex items-center gap-3"><i class="fa-solid fa-file-invoice text-nexus-green"></i> Overseas Employment Contract</div>
+                <div class="p-4 bg-nexus-card rounded-lg border border-white/5 flex items-center gap-3"><i class="fa-solid fa-money-bill-transfer text-nexus-green"></i> Remittance Certificate</div>
+                <div class="p-4 bg-nexus-card rounded-lg border border-white/5 flex items-center gap-3"><i class="fa-solid fa-user-check text-nexus-green"></i> Local Guarantor (NID)</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="roadmap" class="py-24 px-6 border-t border-white/5">
+        <div class="max-w-[1200px] mx-auto text-center">
+            <h2 class="font-head text-3xl font-bold mb-16">Loan Approval Steps</h2>
+            <div class="grid md:grid-cols-5 gap-4">
+                <div class="group">
+                    <div class="w-14 h-14 bg-nexus-card border border-white/10 rounded-full flex items-center justify-center text-white text-xl mx-auto mb-4 group-hover:border-nexus-green transition">1</div>
+                    <h4 class="font-bold text-white text-sm">Application</h4>
+                    <p class="text-xs text-nexus-gray mt-1">Submit form & docs.</p>
+                </div>
+                <div class="hidden md:flex items-center justify-center"><div class="h-0.5 w-full bg-white/10"></div></div>
+                <div class="group">
+                    <div class="w-14 h-14 bg-nexus-card border border-white/10 rounded-full flex items-center justify-center text-white text-xl mx-auto mb-4 group-hover:border-nexus-green transition">2</div>
+                    <h4 class="font-bold text-white text-sm">Assessment</h4>
+                    <p class="text-xs text-nexus-gray mt-1">Bank verifies income & property.</p>
+                </div>
+                <div class="hidden md:flex items-center justify-center"><div class="h-0.5 w-full bg-white/10"></div></div>
+                <div class="group">
+                    <div class="w-14 h-14 bg-nexus-card border border-white/10 rounded-full flex items-center justify-center text-white text-xl mx-auto mb-4 group-hover:border-nexus-green transition">3</div>
+                    <h4 class="font-bold text-white text-sm">Sanction</h4>
+                    <p class="text-xs text-nexus-gray mt-1">Offer letter issued.</p>
+                </div>
+                <div class="hidden md:flex items-center justify-center"><div class="h-0.5 w-full bg-white/10"></div></div>
+                <div class="group">
+                    <div class="w-14 h-14 bg-nexus-card border border-white/10 rounded-full flex items-center justify-center text-white text-xl mx-auto mb-4 group-hover:border-nexus-green transition">4</div>
+                    <h4 class="font-bold text-white text-sm">Registration</h4>
+                    <p class="text-xs text-nexus-gray mt-1">Property registered in your name.</p>
+                </div>
+                <div class="hidden md:flex items-center justify-center"><div class="h-0.5 w-full bg-white/10"></div></div>
+                <div class="group">
+                    <div class="w-14 h-14 bg-nexus-green rounded-full flex items-center justify-center text-black text-xl mx-auto mb-4">5</div>
+                    <h4 class="font-bold text-white text-sm">Disbursement</h4>
+                    <p class="text-xs text-nexus-gray mt-1">Bank pays the seller.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-dark">
+        <div class="max-w-[800px] mx-auto bg-nexus-card rounded-2xl border border-white/5 overflow-hidden">
+            <div class="p-6 border-b border-white/10 text-center">
+                <h3 class="font-head text-2xl font-bold">Current Interest Rates</h3>
+                <p class="text-xs text-nexus-gray">Updated: January 2026</p>
+            </div>
+            <table class="w-full text-left text-sm text-nexus-gray">
+                <thead class="bg-black/50 text-white uppercase font-bold text-xs">
+                    <tr>
+                        <th class="p-4">Bank / NBFC</th>
+                        <th class="p-4">Interest Rate</th>
+                        <th class="p-4">Processing Fee</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5">
+                    <tr>
+                        <td class="p-4 font-bold text-white">DBBL</td>
+                        <td class="p-4 text-nexus-green">8.50%</td>
+                        <td class="p-4">0.5%</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-bold text-white">IDLC Finance</td>
+                        <td class="p-4 text-nexus-green">8.90%</td>
+                        <td class="p-4">1.0%</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-bold text-white">Standard Chartered</td>
+                        <td class="p-4 text-nexus-green">8.25%</td>
+                        <td class="p-4">0.75%</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-bold text-white">City Bank</td>
+                        <td class="p-4 text-nexus-green">8.75%</td>
+                        <td class="p-4">0.5%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-[800px] mx-auto flex flex-col md:flex-row items-center gap-8 bg-gradient-to-r from-nexus-card to-nexus-dark p-8 rounded-3xl border border-white/5">
+            <div class="w-32 h-32 rounded-full border-4 border-nexus-green overflow-hidden flex-shrink-0">
+                <img src="https://randomuser.me/api/portraits/women/65.jpg" class="w-full h-full object-cover">
+            </div>
+            <div class="text-center md:text-left">
+                <h3 class="font-head text-2xl font-bold mb-1">Farhana Islam</h3>
+                <p class="text-nexus-green text-sm font-bold uppercase tracking-widest mb-4">Loan Consultant</p>
+                <p class="text-nexus-gray text-sm mb-6">"Navigating bank policies can be tricky. I help clients structure their income files to ensure 100% approval success."</p>
+                <a href="contact.html" class="bg-white text-black px-6 py-2 rounded-lg font-bold text-sm hover:bg-nexus-green transition">Book Free Consult</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-dark">
+        <div class="max-w-[800px] mx-auto">
+            <h2 class="font-head text-3xl font-bold mb-10 text-center">Mortgage FAQ</h2>
+            <div class="space-y-4">
+                <details class="bg-nexus-card p-5 rounded-xl border border-white/5 cursor-pointer group">
+                    <summary class="font-bold text-white flex justify-between">What is the max loan tenure? <i class="fa-solid fa-chevron-down group-open:rotate-180 transition"></i></summary>
+                    <p class="text-sm text-nexus-gray mt-3">Typically up to 25 years in Bangladesh, provided the tenure ends before the applicant's retirement age (60-65 years).</p>
+                </details>
+                <details class="bg-nexus-card p-5 rounded-xl border border-white/5 cursor-pointer group">
+                    <summary class="font-bold text-white flex justify-between">Can I get a loan for land purchase? <i class="fa-solid fa-chevron-down group-open:rotate-180 transition"></i></summary>
+                    <p class="text-sm text-nexus-gray mt-3">Yes, banks provide loans for purchasing residential land within city corporation areas, but the Loan-to-Value (LTV) ratio is usually lower (around 50%).</p>
+                </details>
+                <details class="bg-nexus-card p-5 rounded-xl border border-white/5 cursor-pointer group">
+                    <summary class="font-bold text-white flex justify-between">Is early settlement allowed? <i class="fa-solid fa-chevron-down group-open:rotate-180 transition"></i></summary>
+                    <p class="text-sm text-nexus-gray mt-3">Yes, most banks allow early settlement or partial payments, usually with a small fee (0.5% to 2%) on the outstanding principal.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 text-center border-t border-white/5">
+        <div class="max-w-[600px] mx-auto">
+            <h2 class="font-head text-3xl font-bold mb-4">Get Pre-Approved</h2>
+            <p class="text-nexus-gray mb-8">Know your budget before you hunt. Apply for a pre-approval letter today.</p>
+            <a href="contact.html" class="bg-nexus-green text-black px-10 py-4 rounded-full font-bold hover:bg-white transition shadow-lg shadow-nexus-green/30">Start Application</a>
+        </div>
+    </section>
+
+    <footer class="pt-20 pb-10 px-6 bg-nexus-black border-t border-white/5">
+        <div class="max-w-[1400px] mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 mb-6">
+                    <div class="w-8 h-8 bg-nexus-green rounded-full flex items-center justify-center text-black font-bold">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                    <span class="font-head font-bold text-xl">NEXUS.</span>
+                </a>
+                <p class="text-nexus-gray text-sm leading-relaxed">
+                    Simplifying real estate in Bangladesh through technology, transparency, and trust.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-white mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-nexus-gray">
+                    <li><a href="search.html" class="hover:text-nexus-green transition">Buy Property</a></li>
+                    <li><a href="sell.html" class="hover:text-nexus-green transition">Sell Property</a></li>
+                    <li><a href="loan.html" class="hover:text-nexus-green transition">Home Loan</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-white mb-6">Support</h4>
+                <ul class="space-y-3 text-sm text-nexus-gray">
+                    <li><a href="contact.html" class="hover:text-nexus-green transition">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-nexus-green transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-nexus-green transition">Terms of Use</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-white mb-6">Contact</h4>
+                <ul class="space-y-4 text-sm text-nexus-gray">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-location-dot mt-1 text-nexus-green"></i> Banani, Dhaka-1213</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-nexus-green"></i> +880 1700-000000</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-white/5 pt-8 text-center text-xs text-nexus-gray">
+            © 2026 Nexus Properties Ltd. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // 1. EMI Calculator
+        const loanAmt = document.getElementById('loanAmt');
+        const interestRate = document.getElementById('interestRate');
+        const loanTenure = document.getElementById('loanTenure');
+        
+        const amtDisplay = document.getElementById('amtDisplay');
+        const rateDisplay = document.getElementById('rateDisplay');
+        const tenureDisplay = document.getElementById('tenureDisplay');
+        
+        const emiOutput = document.getElementById('emiOutput');
+        const totalInterest = document.getElementById('totalInterest');
+        const totalPayable = document.getElementById('totalPayable');
+
+        function updateEMI() {
+            // Update Labels
+            let amount = parseInt(loanAmt.value);
+            let rate = parseFloat(interestRate.value);
+            let years = parseInt(loanTenure.value);
+
+            // Format Amount Label
+            if(amount >= 10000000) amtDisplay.innerText = "৳ " + (amount/10000000).toFixed(2) + " Cr";
+            else amtDisplay.innerText = "৳ " + (amount/100000).toFixed(2) + " Lac";
+            
+            rateDisplay.innerText = rate + "%";
+            tenureDisplay.innerText = years + " Years";
+
+            // Calculation
+            let monthlyRate = (rate / 100) / 12;
+            let months = years * 12;
+            let emi = (amount * monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1);
+            let totalPay = emi * months;
+            let interest = totalPay - amount;
+
+            // Output
+            emiOutput.innerText = "৳ " + Math.round(emi).toLocaleString();
+            
+            if(interest >= 10000000) totalInterest.innerText = "৳ " + (interest/10000000).toFixed(2) + " Cr";
+            else totalInterest.innerText = "৳ " + (interest/100000).toFixed(2) + " Lac";
+
+            if(totalPay >= 10000000) totalPayable.innerText = "৳ " + (totalPay/10000000).toFixed(2) + " Cr";
+            else totalPayable.innerText = "৳ " + (totalPay/100000).toFixed(2) + " Lac";
+        }
+
+        loanAmt.addEventListener('input', updateEMI);
+        interestRate.addEventListener('input', updateEMI);
+        loanTenure.addEventListener('input', updateEMI);
+        updateEMI(); // Init
+
+        // 2. Eligibility Checker
+        function checkEligibility() {
+            const income = parseFloat(document.getElementById('monthlyIncome').value);
+            const debts = parseFloat(document.getElementById('existingEmi').value) || 0;
+            const resultBox = document.getElementById('eligibilityResult');
+
+            if(!income || income <= 0) {
+                alert("Please enter valid income");
+                return;
+            }
+
+            // BD Bank Rule: Max EMI usually 40-50% of Income
+            const maxEmi = (income * 0.50) - debts;
+
+            resultBox.classList.remove('hidden');
+            
+            if(maxEmi > 10000) {
+                // Rough estimation: 1 Lac loan @ 9% for 20y = ~900 BDT EMI
+                const potentialLoan = (maxEmi / 900) * 100000;
+                let formattedLoan = "";
+                if(potentialLoan >= 10000000) formattedLoan = (potentialLoan/10000000).toFixed(2) + " Cr";
+                else formattedLoan = (potentialLoan/100000).toFixed(2) + " Lac";
+
+                resultBox.innerHTML = `<div class="bg-green-900/30 border border-green-500 p-4 rounded text-center">
+                    <h4 class="text-green-400 font-bold text-lg"><i class="fa-solid fa-check-circle"></i> Eligible</h4>
+                    <p class="text-sm text-gray-300 mt-2">You can afford an EMI of <strong>৳ ${Math.floor(maxEmi).toLocaleString()}</strong>.</p>
+                    <p class="text-sm text-gray-300">Estimated Loan Amount: <strong>৳ ${formattedLoan}</strong></p>
+                </div>`;
+            } else {
+                resultBox.innerHTML = `<div class="bg-red-900/30 border border-red-500 p-4 rounded text-center">
+                    <h4 class="text-red-400 font-bold text-lg"><i class="fa-solid fa-times-circle"></i> Low Eligibility</h4>
+                    <p class="text-sm text-gray-300 mt-2">Your debt-to-income ratio is too high. Try reducing existing debts or adding a co-applicant.</p>
+                </div>`;
+            }
+        }
+
+        // 3. Document Tabs
+        function switchTab(type) {
+            // Reset contents
+            document.querySelectorAll('[id^="content-"]').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('grid');
+            });
+            // Show Target
+            const target = document.getElementById('content-'+type);
+            target.classList.remove('hidden');
+            target.classList.add('grid');
+
+            // Reset Buttons
+            const btns = ['salaried', 'business', 'expat'];
+            btns.forEach(b => {
+                const btn = document.getElementById('btn-'+b);
+                if(b === type) {
+                    btn.classList.add('doc-active'); btn.classList.remove('doc-inactive');
+                } else {
+                    btn.classList.add('doc-inactive'); btn.classList.remove('doc-active');
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

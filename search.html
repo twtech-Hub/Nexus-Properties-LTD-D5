@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Properties | Nexus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nexus: {
+                            black: '#050505',
+                            dark: '#121212',
+                            card: '#1A1A1A',
+                            green: '#10B981',
+                            gray: '#A1A1AA'
+                        }
+                    },
+                    fontFamily: {
+                        head: ['"Space Grotesk"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Range Slider styling for Dark Mode */
+        input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #10B981;
+            cursor: pointer;
+            margin-top: -6px; 
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #333;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-nexus-black text-white font-body antialiased">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 border-b border-white/5 bg-nexus-black/90 backdrop-blur-md">
+        <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 bg-nexus-green rounded-full flex items-center justify-center text-black font-bold text-xl">
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+                <span class="font-head font-bold text-2xl tracking-tight">NEXUS<span class="text-nexus-green">.</span></span>
+            </a>
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-medium text-nexus-gray">
+                <li><a href="index.html" class="hover:text-nexus-green transition">Home</a></li>
+                <li><a href="search.html" class="text-white border-b border-nexus-green pb-1">Properties</a></li>
+                <li><a href="projects.html" class="hover:text-nexus-green transition">New Projects</a></li>
+                <li><a href="sell.html" class="hover:text-nexus-green transition">Sell Land</a></li>
+                <li><a href="legal.html" class="hover:text-nexus-green transition">Legal</a></li>
+                <li><a href="loan.html" class="hover:text-nexus-green transition">Home Loan</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:inline-block border border-white/20 px-6 py-2 rounded-full text-sm hover:border-nexus-green hover:text-nexus-green transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-32 pb-8 px-6 bg-nexus-dark border-b border-white/5">
+        <div class="max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="relative w-full md:w-1/2">
+                <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-nexus-gray"></i>
+                <input type="text" placeholder="Search by City, Area, or Project..." class="w-full bg-nexus-black border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:outline-none focus:border-nexus-green transition">
+            </div>
+            <div class="flex gap-3">
+                <button class="flex items-center gap-2 px-6 py-3 bg-nexus-card border border-white/10 rounded-xl text-sm font-bold hover:border-nexus-green transition">
+                    <i class="fa-solid fa-map"></i> Map View
+                </button>
+                <button class="flex items-center gap-2 px-6 py-3 bg-nexus-green text-black rounded-xl text-sm font-bold hover:bg-white transition">
+                    <i class="fa-solid fa-filter"></i> Filters
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-[1400px] mx-auto px-6 py-12 grid lg:grid-cols-4 gap-8">
+        
+        <aside class="hidden lg:block lg:col-span-1 space-y-8 sticky top-32 h-fit">
+            
+            <div class="space-y-3">
+                <h4 class="font-head font-bold text-white">Property Type</h4>
+                <div class="flex gap-2">
+                    <button class="flex-1 py-2 bg-nexus-green text-black text-xs font-bold rounded">Buy</button>
+                    <button class="flex-1 py-2 bg-nexus-card border border-white/10 text-nexus-gray text-xs font-bold rounded hover:text-white">Rent</button>
+                </div>
+                <div class="space-y-2 text-sm text-nexus-gray">
+                    <label class="flex items-center gap-3 cursor-pointer hover:text-white">
+                        <input type="checkbox" class="accent-nexus-green bg-nexus-dark border-white/20" checked> Apartment
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer hover:text-white">
+                        <input type="checkbox" class="accent-nexus-green bg-nexus-dark border-white/20"> Commercial
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer hover:text-white">
+                        <input type="checkbox" class="accent-nexus-green bg-nexus-dark border-white/20"> Land Plot
+                    </label>
+                </div>
+            </div>
+
+            <hr class="border-white/10">
+
+            <div class="space-y-3">
+                <h4 class="font-head font-bold text-white">Location</h4>
+                <div class="space-y-2 text-sm text-nexus-gray">
+                    <label class="flex items-center gap-3 cursor-pointer hover:text-white">
+                        <input type="checkbox" class="accent-nexus-green bg-nexus-dark border-white/20"> Gulshan
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer hover:text-white">
+                        <input type="checkbox" class="accent-nexus-green bg-nexus-dark border-white/20"> Banani
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer hover:text-white">
+                        <input type="checkbox" class="accent-nexus-green bg-nexus-dark border-white/20"> Bashundhara R/A
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer hover:text-white">
+                        <input type="checkbox" class="accent-nexus-green bg-nexus-dark border-white/20"> Mirpur
+                    </label>
+                </div>
+            </div>
+
+            <hr class="border-white/10">
+
+            <div class="space-y-3">
+                <h4 class="font-head font-bold text-white">Price Range</h4>
+                <input type="range" min="50" max="500" value="150" class="w-full" id="priceRange" oninput="updatePrice(this.value)">
+                <div class="flex justify-between text-xs text-nexus-green font-bold">
+                    <span>50 Lac</span>
+                    <span id="priceDisplay">1.5 Cr</span>
+                    <span>5 Cr+</span>
+                </div>
+            </div>
+
+            <hr class="border-white/10">
+
+            <div class="space-y-3">
+                <h4 class="font-head font-bold text-white">Bedrooms</h4>
+                <div class="flex gap-2">
+                    <button class="w-10 h-10 rounded border border-white/10 text-sm hover:border-nexus-green hover:text-nexus-green transition">2</button>
+                    <button class="w-10 h-10 rounded bg-nexus-green text-black text-sm font-bold">3</button>
+                    <button class="w-10 h-10 rounded border border-white/10 text-sm hover:border-nexus-green hover:text-nexus-green transition">4</button>
+                    <button class="w-10 h-10 rounded border border-white/10 text-sm hover:border-nexus-green hover:text-nexus-green transition">5+</button>
+                </div>
+            </div>
+
+            <button class="w-full py-3 bg-white text-black font-bold rounded-xl hover:bg-gray-200 transition">Apply Filters</button>
+        </aside>
+
+        <main class="lg:col-span-3">
+            
+            <div class="flex justify-between items-center mb-6">
+                <p class="text-nexus-gray text-sm">Showing <span class="text-white font-bold">12</span> Properties</p>
+                <select class="bg-nexus-dark border border-white/10 rounded-lg text-sm text-white px-3 py-2 focus:outline-none">
+                    <option>Newest First</option>
+                    <option>Price: Low to High</option>
+                    <option>Price: High to Low</option>
+                </select>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <div class="bg-nexus-card border border-white/5 rounded-2xl overflow-hidden group hover:border-nexus-green/50 transition duration-300">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <div class="absolute top-3 left-3 bg-nexus-black/80 backdrop-blur px-3 py-1 rounded text-xs font-bold text-white">APARTMENT</div>
+                        <button class="absolute top-3 right-3 w-8 h-8 bg-white/10 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-nexus-green hover:text-black transition" onclick="toggleHeart(this)"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-head text-lg font-bold text-white mb-1 group-hover:text-nexus-green transition">The Onyx Suite</h3>
+                        <p class="text-nexus-gray text-xs mb-4"><i class="fa-solid fa-map-pin mr-1"></i> Gulshan 2, Dhaka</p>
+                        
+                        <div class="flex justify-between items-center text-xs text-gray-400 border-t border-white/10 pt-3 mb-4">
+                            <span><i class="fa-solid fa-bed"></i> 3 Beds</span>
+                            <span><i class="fa-solid fa-bath"></i> 3 Baths</span>
+                            <span><i class="fa-solid fa-ruler-combined"></i> 2,150 sft</span>
+                        </div>
+
+                        <div class="flex justify-between items-center">
+                            <span class="font-head text-xl font-bold text-nexus-green">৳ 2.8 Cr</span>
+                            <a href="details.html" class="text-xs font-bold text-white border-b border-white hover:border-nexus-green hover:text-nexus-green transition">Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-nexus-card border border-white/5 rounded-2xl overflow-hidden group hover:border-nexus-green/50 transition duration-300">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600596542815-2a4d9f799054?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <div class="absolute top-3 left-3 bg-nexus-black/80 backdrop-blur px-3 py-1 rounded text-xs font-bold text-white">DUPLEX</div>
+                        <button class="absolute top-3 right-3 w-8 h-8 bg-white/10 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-nexus-green hover:text-black transition" onclick="toggleHeart(this)"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-head text-lg font-bold text-white mb-1 group-hover:text-nexus-green transition">Lakeside Haven</h3>
+                        <p class="text-nexus-gray text-xs mb-4"><i class="fa-solid fa-map-pin mr-1"></i> Baridhara J Block</p>
+                        
+                        <div class="flex justify-between items-center text-xs text-gray-400 border-t border-white/10 pt-3 mb-4">
+                            <span><i class="fa-solid fa-bed"></i> 4 Beds</span>
+                            <span><i class="fa-solid fa-bath"></i> 5 Baths</span>
+                            <span><i class="fa-solid fa-ruler-combined"></i> 3,200 sft</span>
+                        </div>
+
+                        <div class="flex justify-between items-center">
+                            <span class="font-head text-xl font-bold text-nexus-green">৳ 5.5 Cr</span>
+                            <a href="details.html" class="text-xs font-bold text-white border-b border-white hover:border-nexus-green hover:text-nexus-green transition">Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-nexus-card border border-white/5 rounded-2xl overflow-hidden group hover:border-nexus-green/50 transition duration-300">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <div class="absolute top-3 left-3 bg-nexus-green text-black px-3 py-1 rounded text-xs font-bold">LAND</div>
+                        <button class="absolute top-3 right-3 w-8 h-8 bg-white/10 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-nexus-green hover:text-black transition" onclick="toggleHeart(this)"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-head text-lg font-bold text-white mb-1 group-hover:text-nexus-green transition">Prime Plot</h3>
+                        <p class="text-nexus-gray text-xs mb-4"><i class="fa-solid fa-map-pin mr-1"></i> Bashundhara Block I</p>
+                        
+                        <div class="flex justify-between items-center text-xs text-gray-400 border-t border-white/10 pt-3 mb-4">
+                            <span><i class="fa-solid fa-layer-group"></i> 5 Katha</span>
+                            <span><i class="fa-solid fa-compass"></i> South</span>
+                            <span><i class="fa-solid fa-file-contract"></i> RAJUK</span>
+                        </div>
+
+                        <div class="flex justify-between items-center">
+                            <span class="font-head text-xl font-bold text-nexus-green">৳ 95 Lac <span class="text-xs text-gray-500 font-normal">/katha</span></span>
+                            <a href="details.html" class="text-xs font-bold text-white border-b border-white hover:border-nexus-green hover:text-nexus-green transition">Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-nexus-card border border-white/5 rounded-2xl overflow-hidden group hover:border-nexus-green/50 transition duration-300">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <div class="absolute top-3 left-3 bg-nexus-black/80 backdrop-blur px-3 py-1 rounded text-xs font-bold text-white">OFFICE</div>
+                        <button class="absolute top-3 right-3 w-8 h-8 bg-white/10 backdrop-blur rounded-full flex items-center justify-center text-white hover:bg-nexus-green hover:text-black transition" onclick="toggleHeart(this)"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-head text-lg font-bold text-white mb-1 group-hover:text-nexus-green transition">Tejgaon Commercial</h3>
+                        <p class="text-nexus-gray text-xs mb-4"><i class="fa-solid fa-map-pin mr-1"></i> Tejgaon I/A</p>
+                        
+                        <div class="flex justify-between items-center text-xs text-gray-400 border-t border-white/10 pt-3 mb-4">
+                            <span><i class="fa-solid fa-briefcase"></i> Commercial</span>
+                            <span><i class="fa-solid fa-car"></i> 5 Park</span>
+                            <span><i class="fa-solid fa-ruler-combined"></i> 4,000 sft</span>
+                        </div>
+
+                        <div class="flex justify-between items-center">
+                            <span class="font-head text-xl font-bold text-nexus-green">৳ 12 Cr</span>
+                            <a href="details.html" class="text-xs font-bold text-white border-b border-white hover:border-nexus-green hover:text-nexus-green transition">Details</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-12 flex justify-center gap-3">
+                <button class="px-4 py-2 rounded bg-nexus-green text-black font-bold">1</button>
+                <button class="px-4 py-2 rounded border border-white/10 hover:border-white hover:text-white text-gray-500 transition">2</button>
+                <button class="px-4 py-2 rounded border border-white/10 hover:border-white hover:text-white text-gray-500 transition">3</button>
+                <button class="px-4 py-2 rounded border border-white/10 hover:border-white hover:text-white text-gray-500 transition"><i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+        </main>
+    </div>
+
+    <footer class="pt-20 pb-10 px-6 bg-nexus-dark border-t border-white/5">
+        <div class="max-w-[1400px] mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 mb-6">
+                    <div class="w-8 h-8 bg-nexus-green rounded-full flex items-center justify-center text-black font-bold">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                    <span class="font-head font-bold text-xl">NEXUS.</span>
+                </a>
+                <p class="text-nexus-gray text-sm leading-relaxed">
+                    Simplifying real estate in Bangladesh through technology, transparency, and trust.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-white mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-nexus-gray">
+                    <li><a href="search.html" class="hover:text-nexus-green transition">Buy Property</a></li>
+                    <li><a href="sell.html" class="hover:text-nexus-green transition">Sell Property</a></li>
+                    <li><a href="projects.html" class="hover:text-nexus-green transition">New Projects</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-white mb-6">Support</h4>
+                <ul class="space-y-3 text-sm text-nexus-gray">
+                    <li><a href="contact.html" class="hover:text-nexus-green transition">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-nexus-green transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-nexus-green transition">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-white mb-6">Contact</h4>
+                <ul class="space-y-4 text-sm text-nexus-gray">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-location-dot mt-1 text-nexus-green"></i> Banani, Dhaka-1213</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-nexus-green"></i> +880 1700-000000</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-white/5 pt-8 text-center text-xs text-nexus-gray">
+            &copy; 2026 Nexus Properties Ltd. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Price Slider Logic (Lac/Crore conversion)
+        function updatePrice(value) {
+            const display = document.getElementById('priceDisplay');
+            if (value < 100) {
+                display.innerText = value + " Lac";
+            } else {
+                let crore = (value / 100).toFixed(1);
+                display.innerText = crore + " Cr";
+            }
+        }
+
+        // 2. Heart Toggle
+        function toggleHeart(btn) {
+            const icon = btn.querySelector('i');
+            if (icon.classList.contains('fa-regular')) {
+                icon.classList.remove('fa-regular');
+                icon.classList.add('fa-solid', 'text-red-500');
+            } else {
+                icon.classList.remove('fa-solid', 'text-red-500');
+                icon.classList.add('fa-regular');
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Properties | Future of Living</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nexus: {
+                            black: '#050505',
+                            dark: '#121212',
+                            card: '#1A1A1A',
+                            green: '#10B981', /* Emerald */
+                            gray: '#A1A1AA'
+                        }
+                    },
+                    fontFamily: {
+                        head: ['"Space Grotesk"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Glassmorphism */
+        .glass {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        /* Neon Glow */
+        .glow-hover:hover {
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+        }
+        /* Typewriter Cursor */
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            background-color: #10B981;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    </style>
+</head>
+<body class="bg-nexus-black text-white font-body antialiased selection:bg-nexus-green selection:text-black">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 border-b border-transparent">
+        <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 bg-nexus-green rounded-full flex items-center justify-center text-black font-bold text-xl group-hover:rotate-180 transition duration-500">
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+                <span class="font-head font-bold text-2xl tracking-tight">NEXUS<span class="text-nexus-green">.</span></span>
+            </a>
+
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-medium text-nexus-gray">
+                <li><a href="index.html" class="text-white">Home</a></li>
+                <li><a href="search.html" class="hover:text-nexus-green transition">Properties</a></li>
+                <li><a href="projects.html" class="hover:text-nexus-green transition">New Projects</a></li>
+                <li><a href="sell.html" class="hover:text-nexus-green transition">Sell Land</a></li>
+                <li><a href="legal.html" class="hover:text-nexus-green transition">Legal</a></li>
+                <li><a href="loan.html" class="hover:text-nexus-green transition">Home Loan</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:inline-block border border-white/20 px-6 py-2 rounded-full text-sm hover:border-nexus-green hover:text-nexus-green transition">Contact</a>
+                <button class="lg:hidden text-2xl"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?q=80&w=2000')] bg-cover bg-center opacity-30"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-nexus-black via-nexus-black/80 to-transparent"></div>
+
+        <div class="relative z-10 text-center px-6 max-w-4xl pt-20">
+            <span class="inline-block py-1 px-3 rounded-full bg-nexus-green/10 text-nexus-green text-xs font-bold uppercase tracking-widest mb-6 border border-nexus-green/20">Dhaka's #1 PropTech Agency</span>
+            
+            <h1 class="font-head font-bold text-5xl md:text-7xl mb-6 leading-tight">
+                Find Your <span id="typewriter" class="text-nexus-green"></span><span class="cursor">&nbsp;</span>
+            </h1>
+            
+            <p class="text-nexus-gray text-lg mb-10 max-w-2xl mx-auto">
+                Data-driven real estate decisions. We combine market intelligence with premium listings in Gulshan, Banani, and Bashundhara.
+            </p>
+
+            <div class="bg-nexus-card/80 backdrop-blur-md p-2 rounded-2xl border border-white/10 max-w-3xl mx-auto flex flex-col md:flex-row gap-2 shadow-2xl">
+                <div class="flex-1 relative">
+                    <i class="fa-solid fa-location-dot absolute left-4 top-1/2 -translate-y-1/2 text-nexus-gray"></i>
+                    <input type="text" placeholder="Location (e.g. Uttara)" class="w-full bg-nexus-dark h-12 rounded-xl pl-10 pr-4 text-white focus:outline-none focus:ring-1 focus:ring-nexus-green">
+                </div>
+                <div class="w-full md:w-48 relative">
+                    <select class="w-full bg-nexus-dark h-12 rounded-xl px-4 text-white focus:outline-none focus:ring-1 focus:ring-nexus-green appearance-none cursor-pointer">
+                        <option>Apartment</option>
+                        <option>Commercial</option>
+                        <option>Land Plot</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-nexus-gray pointer-events-none"></i>
+                </div>
+                <button onclick="window.location.href='search.html'" class="bg-nexus-green text-black font-bold px-8 h-12 rounded-xl hover:bg-white transition glow-hover">
+                    Search
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-12 border-y border-white/5 bg-nexus-dark">
+        <div class="max-w-[1400px] mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="text-center">
+                <p class="font-head text-4xl font-bold text-white mb-1">500+</p>
+                <p class="text-xs text-nexus-gray uppercase tracking-widest">Active Listings</p>
+            </div>
+            <div class="text-center">
+                <p class="font-head text-4xl font-bold text-white mb-1">৳ 250Cr</p>
+                <p class="text-xs text-nexus-gray uppercase tracking-widest">Sold This Year</p>
+            </div>
+            <div class="text-center">
+                <p class="font-head text-4xl font-bold text-white mb-1">98%</p>
+                <p class="text-xs text-nexus-gray uppercase tracking-widest">Legal Clearance</p>
+            </div>
+            <div class="text-center">
+                <p class="font-head text-4xl font-bold text-white mb-1">24/7</p>
+                <p class="text-xs text-nexus-gray uppercase tracking-widest">Support Team</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-[1400px] mx-auto">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="font-head text-3xl font-bold mb-2">Prime Locations</h2>
+                    <p class="text-nexus-gray text-sm">Most sought-after neighborhoods in Dhaka.</p>
+                </div>
+                <a href="search.html" class="text-nexus-green text-sm font-bold hover:underline">View All Areas <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-4 h-[500px]">
+                <div class="md:col-span-2 md:row-span-2 relative group overflow-hidden rounded-2xl cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?q=80&w=800" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100">
+                    <div class="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-black to-transparent w-full">
+                        <h3 class="font-head text-2xl font-bold">Gulshan</h3>
+                        <p class="text-nexus-green text-xs font-bold uppercase">120 Properties</p>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-2xl cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100">
+                    <div class="absolute bottom-0 left-0 p-4 bg-gradient-to-t from-black to-transparent w-full">
+                        <h3 class="font-head text-xl font-bold">Banani</h3>
+                        <p class="text-nexus-green text-xs font-bold uppercase">85 Properties</p>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-2xl cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100">
+                    <div class="absolute bottom-0 left-0 p-4 bg-gradient-to-t from-black to-transparent w-full">
+                        <h3 class="font-head text-xl font-bold">Bashundhara</h3>
+                        <p class="text-nexus-green text-xs font-bold uppercase">200+ Plots</p>
+                    </div>
+                </div>
+                <div class="md:col-span-2 relative group overflow-hidden rounded-2xl cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100">
+                    <div class="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-black to-transparent w-full">
+                        <h3 class="font-head text-2xl font-bold">Purbachal New City</h3>
+                        <p class="text-nexus-green text-xs font-bold uppercase">Future Hub</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-dark">
+        <div class="max-w-[1400px] mx-auto">
+            <h2 class="font-head text-3xl font-bold mb-10 text-center">Fresh on Market</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-nexus-card rounded-2xl overflow-hidden group hover:-translate-y-2 transition duration-300 border border-white/5 hover:border-nexus-green/30">
+                    <div class="relative h-64 overflow-hidden">
+                        <span class="absolute top-4 left-4 bg-nexus-green text-black text-xs font-bold px-3 py-1 rounded-full z-10">FOR SALE</span>
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-head text-xl font-bold mb-2">The Glass House</h3>
+                        <p class="text-nexus-gray text-sm mb-4"><i class="fa-solid fa-map-pin mr-2"></i>Road 71, Gulshan 2</p>
+                        <div class="flex justify-between items-center text-sm text-nexus-gray border-t border-white/10 pt-4">
+                            <span>3 Bed</span>
+                            <span>4 Bath</span>
+                            <span>2,800 sft</span>
+                        </div>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="font-head text-xl font-bold text-nexus-green">৳ 4.5 Cr</span>
+                            <a href="details.html" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-nexus-green hover:text-black hover:border-nexus-green transition"><i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-nexus-card rounded-2xl overflow-hidden group hover:-translate-y-2 transition duration-300 border border-white/5 hover:border-nexus-green/30">
+                    <div class="relative h-64 overflow-hidden">
+                        <span class="absolute top-4 left-4 bg-white text-black text-xs font-bold px-3 py-1 rounded-full z-10">RENT</span>
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-head text-xl font-bold mb-2">Skyline Apartment</h3>
+                        <p class="text-nexus-gray text-sm mb-4"><i class="fa-solid fa-map-pin mr-2"></i>Block D, Bashundhara</p>
+                        <div class="flex justify-between items-center text-sm text-nexus-gray border-t border-white/10 pt-4">
+                            <span>3 Bed</span>
+                            <span>3 Bath</span>
+                            <span>1,650 sft</span>
+                        </div>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="font-head text-xl font-bold text-white">৳ 45k <span class="text-xs font-normal text-nexus-gray">/mo</span></span>
+                            <a href="details.html" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-nexus-green hover:text-black hover:border-nexus-green transition"><i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-nexus-card rounded-2xl overflow-hidden group hover:-translate-y-2 transition duration-300 border border-white/5 hover:border-nexus-green/30">
+                    <div class="relative h-64 overflow-hidden">
+                        <span class="absolute top-4 left-4 bg-nexus-green text-black text-xs font-bold px-3 py-1 rounded-full z-10">PLOT</span>
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-head text-xl font-bold mb-2">Lakeview Plot</h3>
+                        <p class="text-nexus-gray text-sm mb-4"><i class="fa-solid fa-map-pin mr-2"></i>Sector 12, Purbachal</p>
+                        <div class="flex justify-between items-center text-sm text-nexus-gray border-t border-white/10 pt-4">
+                            <span>5 Katha</span>
+                            <span>South Facing</span>
+                            <span>Corner</span>
+                        </div>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="font-head text-xl font-bold text-nexus-green">৳ 85 Lac <span class="text-xs font-normal text-nexus-gray">/katha</span></span>
+                            <a href="details.html" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-nexus-green hover:text-black hover:border-nexus-green transition"><i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 text-center">
+        <div class="max-w-[1200px] mx-auto">
+            <span class="text-nexus-green text-xs font-bold uppercase tracking-widest mb-4 block">360° Real Estate</span>
+            <h2 class="font-head text-3xl font-bold mb-16">Everything You Need</h2>
+            
+            <div class="grid md:grid-cols-4 gap-12">
+                <div class="group">
+                    <div class="w-20 h-20 bg-nexus-card rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-nexus-green group-hover:text-black transition duration-300">
+                        <i class="fa-solid fa-gavel text-2xl"></i>
+                    </div>
+                    <h4 class="font-head font-bold text-lg mb-2">Legal Vetting</h4>
+                    <p class="text-nexus-gray text-sm">Verification of CS, RS, Mutation deeds.</p>
+                </div>
+                <div class="group">
+                    <div class="w-20 h-20 bg-nexus-card rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-nexus-green group-hover:text-black transition duration-300">
+                        <i class="fa-solid fa-hand-holding-dollar text-2xl"></i>
+                    </div>
+                    <h4 class="font-head font-bold text-lg mb-2">Home Loans</h4>
+                    <p class="text-nexus-gray text-sm">Partnered with DBBL & IDLC.</p>
+                </div>
+                <div class="group">
+                    <div class="w-20 h-20 bg-nexus-card rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-nexus-green group-hover:text-black transition duration-300">
+                        <i class="fa-solid fa-compass-drafting text-2xl"></i>
+                    </div>
+                    <h4 class="font-head font-bold text-lg mb-2">Interior Design</h4>
+                    <p class="text-nexus-gray text-sm">Turnkey solutions for your new home.</p>
+                </div>
+                <div class="group">
+                    <div class="w-20 h-20 bg-nexus-card rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-nexus-green group-hover:text-black transition duration-300">
+                        <i class="fa-solid fa-chart-line text-2xl"></i>
+                    </div>
+                    <h4 class="font-head font-bold text-lg mb-2">Valuation</h4>
+                    <p class="text-nexus-gray text-sm">Accurate market price estimation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6">
+        <div class="max-w-[1400px] mx-auto bg-gradient-to-r from-nexus-green to-emerald-900 rounded-3xl p-12 md:p-20 text-center relative overflow-hidden">
+            <div class="relative z-10">
+                <h2 class="font-head text-3xl md:text-5xl font-bold text-black mb-6">Selling Your Property?</h2>
+                <p class="text-black/80 text-lg mb-8 max-w-xl mx-auto font-medium">Get a free valuation report and list with Dhaka's most premium network within 24 hours.</p>
+                <div class="flex justify-center gap-4">
+                    <a href="sell.html" class="bg-black text-white px-8 py-3 rounded-xl font-bold hover:scale-105 transition">List Now</a>
+                    <a href="contact.html" class="bg-white/20 border border-black/10 text-black px-8 py-3 rounded-xl font-bold hover:bg-white transition">Contact Us</a>
+                </div>
+            </div>
+            <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-dark">
+        <div class="max-w-[1000px] mx-auto text-center">
+            <i class="fa-solid fa-quote-left text-4xl text-nexus-green mb-8"></i>
+            <h3 class="font-head text-2xl md:text-3xl font-light italic text-white mb-8 leading-relaxed">
+                "Nexus made buying my first apartment in Mirpur seamless. Their legal team checked every document, and they even helped me process my loan from City Bank."
+            </h3>
+            <div class="flex items-center justify-center gap-4">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-12 h-12 rounded-full border-2 border-nexus-green">
+                <div class="text-left">
+                    <p class="font-bold text-white text-sm">Rahim Ahmed</p>
+                    <p class="text-xs text-nexus-gray">Software Engineer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 border-b border-white/5">
+        <div class="max-w-[600px] mx-auto text-center">
+            <h2 class="font-head text-2xl font-bold mb-4">Market Updates</h2>
+            <p class="text-nexus-gray text-sm mb-8">Get the latest property price trends in Dhaka delivered to your inbox.</p>
+            <form class="flex gap-2">
+                <input type="email" placeholder="Email Address" class="w-full bg-nexus-card border border-white/10 rounded-lg px-4 py-3 text-white focus:ring-1 focus:ring-nexus-green focus:outline-none">
+                <button class="bg-nexus-green text-black font-bold px-6 py-3 rounded-lg hover:bg-white transition">Join</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="pt-20 pb-10 px-6 bg-nexus-black">
+        <div class="max-w-[1400px] mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 mb-6">
+                    <div class="w-8 h-8 bg-nexus-green rounded-full flex items-center justify-center text-black font-bold">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                    <span class="font-head font-bold text-xl">NEXUS.</span>
+                </a>
+                <p class="text-nexus-gray text-sm leading-relaxed">
+                    Simplifying real estate in Bangladesh through technology, transparency, and trust.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-white mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-nexus-gray">
+                    <li><a href="search.html" class="hover:text-nexus-green transition">Buy Property</a></li>
+                    <li><a href="sell.html" class="hover:text-nexus-green transition">Sell Property</a></li>
+                    <li><a href="projects.html" class="hover:text-nexus-green transition">New Projects</a></li>
+                    <li><a href="legal.html" class="hover:text-nexus-green transition">Legal Services</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-white mb-6">Support</h4>
+                <ul class="space-y-3 text-sm text-nexus-gray">
+                    <li><a href="contact.html" class="hover:text-nexus-green transition">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-nexus-green transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-nexus-green transition">Terms of Use</a></li>
+                    <li><a href="#" class="hover:text-nexus-green transition">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-white mb-6">Contact</h4>
+                <ul class="space-y-4 text-sm text-nexus-gray">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-location-dot mt-1 text-nexus-green"></i> House 12, Road 5, Banani</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-nexus-green"></i> +880 1700-000000</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-envelope text-nexus-green"></i> info@nexus.bd</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-white/5 pt-8 text-center text-xs text-nexus-gray">
+            &copy; 2026 Nexus Properties Ltd. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Sticky Navbar Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-nexus-black/90', 'backdrop-blur-md', 'shadow-lg');
+                nav.classList.remove('py-6', 'border-transparent');
+                nav.classList.add('py-4', 'border-white/5');
+            } else {
+                nav.classList.remove('bg-nexus-black/90', 'backdrop-blur-md', 'shadow-lg', 'py-4', 'border-white/5');
+                nav.classList.add('py-6', 'border-transparent');
+            }
+        });
+
+        // 2. Typewriter Effect
+        const words = ["Apartment", "Land Plot", "Office Space", "Duplex"];
+        let i = 0;
+        let timer;
+
+        function typeWriter() {
+            const heading = document.getElementById('typewriter');
+            heading.textContent = words[i];
+            i = (i + 1) % words.length;
+        }
+        setInterval(typeWriter, 2000);
+        typeWriter(); // Init
+    </script>
+
+</body>
+</html>

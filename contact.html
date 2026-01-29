@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Nexus Properties</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nexus: {
+                            black: '#050505',
+                            dark: '#121212',
+                            card: '#1A1A1A',
+                            green: '#10B981',
+                            gray: '#A1A1AA'
+                        }
+                    },
+                    fontFamily: {
+                        head: ['"Space Grotesk"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass { background: rgba(26, 26, 26, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .map-dark { filter: invert(90%) hue-rotate(180deg) contrast(1.2); }
+        .slot-selected { background-color: #10B981; color: black; border-color: #10B981; font-weight: bold; }
+    </style>
+</head>
+<body class="bg-nexus-black text-white font-body antialiased">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 border-b border-white/5 bg-nexus-black/90 backdrop-blur-md">
+        <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 bg-nexus-green rounded-full flex items-center justify-center text-black font-bold text-xl">
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+                <span class="font-head font-bold text-2xl tracking-tight">NEXUS<span class="text-nexus-green">.</span></span>
+            </a>
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-medium text-nexus-gray">
+                <li><a href="index.html" class="hover:text-nexus-green transition">Home</a></li>
+                <li><a href="search.html" class="hover:text-nexus-green transition">Properties</a></li>
+                <li><a href="projects.html" class="hover:text-nexus-green transition">New Projects</a></li>
+                <li><a href="sell.html" class="hover:text-nexus-green transition">Sell Land</a></li>
+                <li><a href="legal.html" class="hover:text-nexus-green transition">Legal</a></li>
+                <li><a href="contact.html" class="text-nexus-green border-b border-nexus-green pb-1">Contact</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <a href="search.html" class="text-sm font-bold text-nexus-gray hover:text-white border border-white/20 px-4 py-2 rounded-lg hover:border-nexus-green transition">Find Property</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-16 px-6 bg-nexus-dark border-b border-white/5">
+        <div class="max-w-[1200px] mx-auto text-center relative z-10">
+            <span class="text-nexus-green text-xs font-bold uppercase tracking-[0.3em] mb-4 block">24/7 Support</span>
+            <h1 class="font-head text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                Let's Build Your <br> <span class="text-nexus-green">Legacy.</span>
+            </h1>
+            <p class="text-nexus-gray max-w-2xl mx-auto text-lg mb-10">
+                Whether you're looking to buy, sell, or develop, our team of experts is ready to guide you through the Dhaka real estate maze.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-16 px-6 bg-nexus-black -mt-8 relative z-20">
+        <div class="max-w-[1200px] mx-auto grid md:grid-cols-3 gap-6">
+            <div class="bg-nexus-card p-8 rounded-2xl border border-white/5 hover:border-nexus-green transition group">
+                <div class="w-12 h-12 bg-nexus-dark rounded-full flex items-center justify-center text-nexus-green text-xl mb-4 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                <h3 class="font-head text-xl font-bold mb-2">Sales & Buying</h3>
+                <p class="text-nexus-gray text-sm mb-4">For property inquiries and viewings.</p>
+                <p class="font-bold text-white text-lg">+880 1711 000 000</p>
+                <p class="text-xs text-nexus-green mt-1">9:00 AM - 8:00 PM</p>
+            </div>
+            <div class="bg-nexus-card p-8 rounded-2xl border border-white/5 hover:border-nexus-green transition group">
+                <div class="w-12 h-12 bg-nexus-dark rounded-full flex items-center justify-center text-nexus-green text-xl mb-4 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+                <h3 class="font-head text-xl font-bold mb-2">Legal Support</h3>
+                <p class="text-nexus-gray text-sm mb-4">Deed verification & vetting.</p>
+                <p class="font-bold text-white text-lg">legal@nexus.bd</p>
+                <p class="text-xs text-nexus-green mt-1">Response in 24h</p>
+            </div>
+            <div class="bg-nexus-card p-8 rounded-2xl border border-white/5 hover:border-nexus-green transition group">
+                <div class="w-12 h-12 bg-nexus-dark rounded-full flex items-center justify-center text-nexus-green text-xl mb-4 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-helmet-safety"></i>
+                </div>
+                <h3 class="font-head text-xl font-bold mb-2">Land & Development</h3>
+                <p class="text-nexus-gray text-sm mb-4">Joint venture proposals.</p>
+                <p class="font-bold text-white text-lg">+880 1811 000 000</p>
+                <p class="text-xs text-nexus-green mt-1">Direct to Director</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-dark">
+        <div class="max-w-[1400px] mx-auto bg-nexus-card border border-white/5 rounded-3xl overflow-hidden flex flex-col lg:flex-row shadow-2xl">
+            
+            <div class="lg:w-2/5 bg-nexus-green/10 p-12 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-nexus-green/20 rounded-full blur-3xl -mr-16 -mt-16"></div>
+                
+                <div class="relative z-10">
+                    <h3 class="font-head text-3xl font-bold mb-4">Visit HQ</h3>
+                    <p class="text-nexus-gray mb-8">Come for a coffee and let's discuss your portfolio.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-location-dot text-nexus-green mt-1"></i>
+                            <div>
+                                <p class="font-bold text-white">Nexus Tower</p>
+                                <p class="text-sm text-nexus-gray">Plot 5, Road 12, Block E<br>Banani, Dhaka-1213</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-envelope text-nexus-green mt-1"></i>
+                            <div>
+                                <p class="font-bold text-white">Email</p>
+                                <p class="text-sm text-nexus-gray">info@nexus.bd</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative z-10 mt-12">
+                    <p class="text-xs font-bold uppercase tracking-widest text-nexus-green mb-4">Follow Us</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-black flex items-center justify-center text-white hover:text-nexus-green transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-black flex items-center justify-center text-white hover:text-nexus-green transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-black flex items-center justify-center text-white hover:text-nexus-green transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:w-3/5 p-12 relative">
+                <h3 class="font-head text-2xl font-bold mb-8">Send a Message</h3>
+                
+                <div id="successOverlay" class="hidden absolute inset-0 bg-nexus-card z-10 flex-col items-center justify-center text-center">
+                    <i class="fa-solid fa-circle-check text-5xl text-nexus-green mb-4"></i>
+                    <h4 class="font-head text-2xl font-bold">Received!</h4>
+                    <p class="text-nexus-gray mb-6">We'll get back to you within 24 hours.</p>
+                    <button onclick="location.reload()" class="text-sm font-bold border-b border-nexus-green text-nexus-green">Send Another</button>
+                </div>
+
+                <form onsubmit="return submitForm(event)" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold text-nexus-gray uppercase mb-2">Name</label>
+                            <input type="text" required class="w-full bg-nexus-dark border border-white/10 rounded-lg p-3 text-white focus:border-nexus-green outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-nexus-gray uppercase mb-2">Phone</label>
+                            <input type="text" required class="w-full bg-nexus-dark border border-white/10 rounded-lg p-3 text-white focus:border-nexus-green outline-none">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-bold text-nexus-gray uppercase mb-2">Department</label>
+                        <select class="w-full bg-nexus-dark border border-white/10 rounded-lg p-3 text-white focus:border-nexus-green outline-none">
+                            <option>Sales & Buying</option>
+                            <option>Sell My Land/Property</option>
+                            <option>Legal Services</option>
+                            <option>Career</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-nexus-gray uppercase mb-2">Message</label>
+                        <textarea rows="4" class="w-full bg-nexus-dark border border-white/10 rounded-lg p-3 text-white focus:border-nexus-green outline-none"></textarea>
+                    </div>
+
+                    <button class="w-full bg-white text-black font-bold py-4 rounded-lg hover:bg-nexus-green transition">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-[1000px] mx-auto text-center">
+            <h2 class="font-head text-3xl font-bold mb-4">Book an Appointment</h2>
+            <p class="text-nexus-gray mb-10">Skip the queue. Schedule a face-to-face meeting with an agent.</p>
+            
+            <div class="bg-nexus-card border border-white/5 rounded-2xl p-8">
+                <div class="flex justify-between md:justify-center gap-4 mb-8 overflow-x-auto pb-2">
+                    <button class="min-w-[100px] p-4 rounded-xl border border-nexus-green bg-nexus-green/10 text-nexus-green text-center">
+                        <span class="block text-xs font-bold uppercase mb-1">Today</span>
+                        <span class="block font-head text-xl font-bold">29 JAN</span>
+                    </button>
+                    <button class="min-w-[100px] p-4 rounded-xl border border-white/10 hover:border-nexus-gray text-nexus-gray hover:text-white text-center transition">
+                        <span class="block text-xs font-bold uppercase mb-1">Tomorrow</span>
+                        <span class="block font-head text-xl font-bold">30 JAN</span>
+                    </button>
+                    <button class="min-w-[100px] p-4 rounded-xl border border-white/10 hover:border-nexus-gray text-nexus-gray hover:text-white text-center transition">
+                        <span class="block text-xs font-bold uppercase mb-1">Fri</span>
+                        <span class="block font-head text-xl font-bold">31 JAN</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <button class="py-3 border border-white/10 rounded-lg text-sm font-bold text-gray-400 hover:border-nexus-green hover:text-white transition" onclick="selectSlot(this)">10:00 AM</button>
+                    <button class="py-3 border border-white/10 rounded-lg text-sm font-bold text-gray-400 hover:border-nexus-green hover:text-white transition" onclick="selectSlot(this)">11:30 AM</button>
+                    <button class="py-3 border border-white/10 rounded-lg text-sm font-bold text-gray-400 hover:border-nexus-green hover:text-white transition" onclick="selectSlot(this)">02:00 PM</button>
+                    <button class="py-3 border border-white/10 rounded-lg text-sm font-bold text-gray-400 hover:border-nexus-green hover:text-white transition" onclick="selectSlot(this)">03:30 PM</button>
+                    <button class="py-3 border border-white/10 rounded-lg text-sm font-bold text-gray-400 hover:border-nexus-green hover:text-white transition" onclick="selectSlot(this)">05:00 PM</button>
+                    <button class="py-3 border border-white/10 rounded-lg text-sm font-bold text-gray-400 hover:border-nexus-green hover:text-white transition" onclick="selectSlot(this)">06:00 PM</button>
+                    <button class="py-3 border border-transparent bg-white/5 rounded-lg text-sm font-bold text-gray-600 cursor-not-allowed decoration-line-through">07:00 PM</button>
+                    <button class="py-3 border border-white/10 rounded-lg text-sm font-bold text-gray-400 hover:border-nexus-green hover:text-white transition" onclick="selectSlot(this)">08:00 PM</button>
+                </div>
+
+                <div id="bookingMsg" class="hidden p-4 bg-nexus-green/10 border border-nexus-green rounded-lg text-nexus-green text-sm font-bold">
+                    <i class="fa-solid fa-check-circle mr-2"></i> Selected: <span id="slotTime"></span> on 29 JAN
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-dark border-y border-white/5">
+        <div class="max-w-[1400px] mx-auto grid lg:grid-cols-3 gap-8">
+            <div class="col-span-1 space-y-4">
+                <h3 class="font-head text-2xl font-bold mb-6">Our Locations</h3>
+                
+                <button onclick="changeMap('dhaka')" class="w-full text-left p-6 bg-nexus-card border-l-4 border-nexus-green rounded-r-xl shadow-lg">
+                    <h4 class="font-bold text-white text-lg">Dhaka HQ</h4>
+                    <p class="text-nexus-gray text-sm mt-1">Banani, Dhaka-1213</p>
+                </button>
+                
+                <button onclick="changeMap('ctg')" class="w-full text-left p-6 bg-nexus-black border-l-4 border-transparent hover:border-white rounded-r-xl transition text-gray-500 hover:text-white">
+                    <h4 class="font-bold text-lg">Chittagong Office</h4>
+                    <p class="text-sm mt-1">Agrabad C/A, Chittagong</p>
+                </button>
+
+                <button onclick="changeMap('london')" class="w-full text-left p-6 bg-nexus-black border-l-4 border-transparent hover:border-white rounded-r-xl transition text-gray-500 hover:text-white">
+                    <h4 class="font-bold text-lg">London Rep</h4>
+                    <p class="text-sm mt-1">Whitechapel, London, UK</p>
+                </button>
+            </div>
+            
+            <div class="col-span-2 h-[400px] bg-gray-800 rounded-2xl overflow-hidden relative">
+                <iframe id="mapFrame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14602.700345091516!2d90.4798226!3d23.7946979!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c8c4c322649b%3A0x6b0432243d47d4e4!2sPurbachal%20New%20Town%2C%20Dhaka!5e0!3m2!1sen!2sbd!4v1689654123456!5m2!1sen!2sbd" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" class="map-dark"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-[800px] mx-auto text-center">
+            <h2 class="font-head text-3xl font-bold mb-10">Frequently Asked</h2>
+            <div class="space-y-4 text-left">
+                <details class="bg-nexus-card p-5 rounded-xl border border-white/5 cursor-pointer group">
+                    <summary class="font-bold text-white flex justify-between">Do you charge for site visits? <i class="fa-solid fa-chevron-down group-open:rotate-180 transition"></i></summary>
+                    <p class="text-sm text-nexus-gray mt-3">No, we provide complimentary transport for site visits within Dhaka city limits.</p>
+                </details>
+                <details class="bg-nexus-card p-5 rounded-xl border border-white/5 cursor-pointer group">
+                    <summary class="font-bold text-white flex justify-between">Are you open on Fridays? <i class="fa-solid fa-chevron-down group-open:rotate-180 transition"></i></summary>
+                    <p class="text-sm text-nexus-gray mt-3">Yes, our Sales office is open on Fridays from 3:00 PM to 8:00 PM.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-nexus-dark">
+        <div class="max-w-[800px] mx-auto bg-gradient-to-r from-red-900/20 to-nexus-black border border-red-900/50 p-8 rounded-2xl flex flex-col md:flex-row items-center gap-8">
+            <div class="text-center md:text-left">
+                <h4 class="font-head text-xl font-bold text-white mb-2">Complaint Box</h4>
+                <p class="text-xs text-nexus-gray">Not satisfied with an agent? Send a direct message to our CEO. Your identity will remain confidential.</p>
+            </div>
+            <a href="mailto:ceo@nexus.bd" class="bg-red-700 text-white px-6 py-3 rounded-lg font-bold text-sm hover:bg-red-600 transition whitespace-nowrap">Email CEO</a>
+        </div>
+    </section>
+
+    <footer class="pt-20 pb-10 px-6 bg-nexus-black border-t border-white/5">
+        <div class="max-w-[1400px] mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 mb-6">
+                    <div class="w-8 h-8 bg-nexus-green rounded-full flex items-center justify-center text-black font-bold">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                    <span class="font-head font-bold text-xl">NEXUS.</span>
+                </a>
+                <p class="text-nexus-gray text-sm leading-relaxed">
+                    Simplifying real estate in Bangladesh through technology, transparency, and trust.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-white mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-nexus-gray">
+                    <li><a href="search.html" class="hover:text-nexus-green transition">Buy Property</a></li>
+                    <li><a href="sell.html" class="hover:text-nexus-green transition">Sell Property</a></li>
+                    <li><a href="legal.html" class="hover:text-nexus-green transition">Legal Services</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-white mb-6">Support</h4>
+                <ul class="space-y-3 text-sm text-nexus-gray">
+                    <li><a href="contact.html" class="text-nexus-green transition">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-nexus-green transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-nexus-green transition">Terms of Use</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-white mb-6">Contact</h4>
+                <ul class="space-y-4 text-sm text-nexus-gray">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-location-dot mt-1 text-nexus-green"></i> Banani, Dhaka-1213</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-nexus-green"></i> +880 1700-000000</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-white/5 pt-8 text-center text-xs text-nexus-gray">
+            © 2026 Nexus Properties Ltd. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Form Handling
+        function submitForm(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            
+            btn.innerText = "Sending...";
+            btn.classList.add('opacity-50');
+            
+            setTimeout(() => {
+                document.getElementById('successOverlay').classList.remove('hidden');
+                document.getElementById('successOverlay').classList.add('flex');
+            }, 1500);
+            return false;
+        }
+
+        // 2. Slot Selection
+        function selectSlot(btn) {
+            // Remove active class
+            document.querySelectorAll('button[onclick="selectSlot(this)"]').forEach(el => {
+                el.classList.remove('slot-selected', 'border-transparent');
+                el.classList.add('border-white/10', 'text-gray-400');
+            });
+
+            // Add active class
+            btn.classList.remove('border-white/10', 'text-gray-400');
+            btn.classList.add('slot-selected');
+
+            // Show msg
+            document.getElementById('bookingMsg').classList.remove('hidden');
+            document.getElementById('slotTime').innerText = btn.innerText;
+        }
+
+        // 3. Map Toggler (Mockup functionality)
+        function changeMap(loc) {
+            // In a real app, this would change the iframe src
+            const frame = document.getElementById('mapFrame');
+            // Re-trigger animation
+            frame.style.opacity = '0';
+            setTimeout(() => {
+                frame.style.opacity = '1';
+            }, 300);
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Services | Nexus Properties</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nexus: {
+                            black: '#050505',
+                            dark: '#121212',
+                            card: '#1A1A1A',
+                            green: '#10B981',
+                            gray: '#A1A1AA'
+                        }
+                    },
+                    fontFamily: {
+                        head: ['"Space Grotesk"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass { background: rgba(26, 26, 26, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .tab-active { background-color: #10B981; color: black; }
+        .tab-inactive { background-color: #1A1A1A; color: #A1A1AA; border: 1px solid rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body class="bg-nexus-black text-white font-body antialiased">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 border-b border-white/5 bg-nexus-black/90 backdrop-blur-md">
+        <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 bg-nexus-green rounded-full flex items-center justify-center text-black font-bold text-xl">
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+                <span class="font-head font-bold text-2xl tracking-tight">NEXUS<span class="text-nexus-green">.</span></span>
+            </a>
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-medium text-nexus-gray">
+                <li><a href="index.html" class="hover:text-nexus-green transition">Home</a></li>
+                <li><a href="search.html" class="hover:text-nexus-green transition">Properties</a></li>
+                <li><a href="projects.html" class="hover:text-nexus-green transition">New Projects</a></li>
+                <li><a href="sell.html" class="hover:text-nexus-green transition">Sell Land</a></li>
+                <li><a href="legal.html" class="text-nexus-green border-b border-nexus-green pb-1">Legal</a></li>
+                <li><a href="contact.html" class="hover:text-nexus-green transition">Contact</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <a href="#calculator" class="text-sm font-bold border border-white/20 px-4 py-2 rounded-lg hover:border-nexus-green hover:text-nexus-green transition">Cost Calculator</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-20 px-6 bg-nexus-dark border-b border-white/5 overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/gplay.png')] opacity-10"></div>
+        <div class="max-w-[1200px] mx-auto text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-nexus-green/10 text-nexus-green text-xs font-bold uppercase tracking-widest mb-6 border border-nexus-green/20">
+                <i class="fa-solid fa-shield-halved"></i> 100% Vetted Properties
+            </div>
+            <h1 class="font-head text-5xl md:text-7xl font-bold mb-6">
+                Don't Buy a <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-orange-500">Lawsuit.</span><br>
+                Buy a Home.
+            </h1>
+            <p class="text-nexus-gray max-w-2xl mx-auto text-lg mb-10">
+                Land disputes account for 70% of criminal cases in Bangladesh. We provide a 360° legal shield—verifying everything from CS Khatiyan to the latest Mutation.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#services" class="bg-white text-black px-8 py-3 rounded-full font-bold hover:bg-nexus-green transition">Our Services</a>
+                <a href="contact.html" class="border border-white/20 text-white px-8 py-3 rounded-full font-bold hover:border-nexus-green hover:text-nexus-green transition">Talk to a Lawyer</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-16 px-6 bg-nexus-black">
+        <div class="max-w-[1400px] mx-auto grid md:grid-cols-3 gap-8">
+            <div class="p-8 border-l-2 border-red-500 bg-nexus-card/50">
+                <h3 class="font-head text-4xl font-bold text-white mb-2">3.2 Million</h3>
+                <p class="text-nexus-gray text-sm">Pending land cases in BD courts.</p>
+            </div>
+            <div class="p-8 border-l-2 border-orange-500 bg-nexus-card/50">
+                <h3 class="font-head text-4xl font-bold text-white mb-2">1 in 5</h3>
+                <p class="text-nexus-gray text-sm">Deeds have "Bia" (chain of title) errors.</p>
+            </div>
+            <div class="p-8 border-l-2 border-nexus-green bg-nexus-card/50">
+                <h3 class="font-head text-4xl font-bold text-white mb-2">0 Risks</h3>
+                <p class="text-nexus-gray text-sm">When buying a Nexus verified property.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 px-6 bg-nexus-dark">
+        <div class="max-w-[1400px] mx-auto">
+            <h2 class="font-head text-3xl font-bold mb-16 text-center">Comprehensive Legal Support</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="group bg-nexus-card p-8 rounded-3xl border border-white/5 hover:border-nexus-green transition duration-300">
+                    <div class="w-14 h-14 bg-black rounded-full flex items-center justify-center text-nexus-green text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-file-contract"></i>
+                    </div>
+                    <h3 class="font-head text-xl font-bold mb-3">Deed Verification</h3>
+                    <p class="text-nexus-gray text-sm leading-relaxed mb-6">We verify the original Title Deed and the last 25 years of "Bia Dalil" (Chain of Ownership) from the Sub-Registry office.</p>
+                    <ul class="text-xs text-nexus-gray space-y-2">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-nexus-green"></i> CS, SA, RS, BS Surveys</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-nexus-green"></i> Duplicate Carbon Receipt (DCR)</li>
+                    </ul>
+                </div>
+
+                <div class="group bg-nexus-card p-8 rounded-3xl border border-white/5 hover:border-nexus-green transition duration-300">
+                    <div class="w-14 h-14 bg-black rounded-full flex items-center justify-center text-nexus-green text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <h3 class="font-head text-xl font-bold mb-3">Mutation & Tax</h3>
+                    <p class="text-nexus-gray text-sm leading-relaxed mb-6">Ensuring the seller's name is mutated (Namjari) in the AC Land office and all Land Development Taxes (Khajna) are paid.</p>
+                    <ul class="text-xs text-nexus-gray space-y-2">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-nexus-green"></i> Latest Mutation Khatian</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-nexus-green"></i> Up-to-date Tax Receipt</li>
+                    </ul>
+                </div>
+
+                <div class="group bg-nexus-card p-8 rounded-3xl border border-white/5 hover:border-nexus-green transition duration-300">
+                    <div class="w-14 h-14 bg-black rounded-full flex items-center justify-center text-nexus-green text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-gavel"></i>
+                    </div>
+                    <h3 class="font-head text-xl font-bold mb-3">NEC Certification</h3>
+                    <p class="text-nexus-gray text-sm leading-relaxed mb-6">We obtain a Non-Encumbrance Certificate (NEC) to ensure the property is not mortgaged to any bank or under court injunction.</p>
+                    <ul class="text-xs text-nexus-gray space-y-2">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-nexus-green"></i> 12-Year Search Report</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-nexus-green"></i> Bank Lien Check</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 border-y border-white/5">
+        <div class="max-w-[1200px] mx-auto">
+            <h2 class="font-head text-3xl font-bold mb-12 text-center">The Vetting Process</h2>
+            <div class="relative">
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-white/10 -translate-y-1/2 z-0"></div>
+                
+                <div class="grid md:grid-cols-4 gap-8 relative z-10">
+                    <div class="bg-nexus-card p-6 rounded-xl border border-white/10 text-center">
+                        <div class="w-10 h-10 bg-nexus-green text-black rounded-full flex items-center justify-center font-bold mx-auto mb-4">1</div>
+                        <h4 class="font-bold text-white mb-2">Paper Submission</h4>
+                        <p class="text-xs text-nexus-gray">Seller provides photocopies.</p>
+                    </div>
+                    <div class="bg-nexus-card p-6 rounded-xl border border-white/10 text-center">
+                        <div class="w-10 h-10 bg-nexus-dark text-white border border-white/20 rounded-full flex items-center justify-center font-bold mx-auto mb-4">2</div>
+                        <h4 class="font-bold text-white mb-2">Office Search</h4>
+                        <p class="text-xs text-nexus-gray">Lawyer checks Vol/Page at registry.</p>
+                    </div>
+                    <div class="bg-nexus-card p-6 rounded-xl border border-white/10 text-center">
+                        <div class="w-10 h-10 bg-nexus-dark text-white border border-white/20 rounded-full flex items-center justify-center font-bold mx-auto mb-4">3</div>
+                        <h4 class="font-bold text-white mb-2">Physical Survey</h4>
+                        <p class="text-xs text-nexus-gray">Measuring land & possession.</p>
+                    </div>
+                    <div class="bg-nexus-card p-6 rounded-xl border border-white/10 text-center">
+                        <div class="w-10 h-10 bg-nexus-dark text-white border border-white/20 rounded-full flex items-center justify-center font-bold mx-auto mb-4">4</div>
+                        <h4 class="font-bold text-white mb-2">Legal Opinion</h4>
+                        <p class="text-xs text-nexus-gray">Final Green/Red signal.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculator" class="py-24 px-6 bg-nexus-dark">
+        <div class="max-w-[900px] mx-auto bg-nexus-black border border-white/10 rounded-3xl p-10 shadow-2xl">
+            <h2 class="font-head text-3xl font-bold mb-2 text-center">Registration Cost Estimator</h2>
+            <p class="text-nexus-gray text-center text-sm mb-10">Calculate the government fees for property registration (Dhaka).</p>
+            
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-xs font-bold text-nexus-gray uppercase mb-2">Property Value (Deed Value)</label>
+                    <input type="number" id="deedValue" placeholder="Enter Amount in BDT" class="w-full bg-nexus-dark border border-white/10 rounded-xl p-4 text-white focus:border-nexus-green outline-none">
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-4 text-sm">
+                    <div class="bg-nexus-card p-4 rounded-xl flex justify-between">
+                        <span class="text-nexus-gray">Registration Fee (1%)</span>
+                        <span class="text-white font-bold" id="regFee">৳ 0</span>
+                    </div>
+                    <div class="bg-nexus-card p-4 rounded-xl flex justify-between">
+                        <span class="text-nexus-gray">Stamp Duty (1.5%)</span>
+                        <span class="text-white font-bold" id="stampDuty">৳ 0</span>
+                    </div>
+                    <div class="bg-nexus-card p-4 rounded-xl flex justify-between">
+                        <span class="text-nexus-gray">Local Govt Tax (3%)</span>
+                        <span class="text-white font-bold" id="localTax">৳ 0</span>
+                    </div>
+                    <div class="bg-nexus-card p-4 rounded-xl flex justify-between">
+                        <span class="text-nexus-gray">VAT (Approx 1.5-3%)</span>
+                        <span class="text-white font-bold" id="vatTax">৳ 0</span>
+                    </div>
+                </div>
+
+                <div class="border-t border-white/10 pt-6 text-center">
+                    <p class="text-xs text-nexus-gray uppercase tracking-widest mb-1">Total Estimated Cost</p>
+                    <p class="font-head text-4xl font-bold text-nexus-green" id="totalCost">৳ 0</p>
+                    <p class="text-[10px] text-gray-500 mt-2">*Excluding AIT and lawyer fees. Rates subject to change by GoB.</p>
+                </div>
+                
+                <button onclick="calculateFees()" class="w-full bg-white text-black font-bold py-4 rounded-xl hover:bg-nexus-green transition">Calculate Fees</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-[1000px] mx-auto">
+            <h2 class="font-head text-3xl font-bold mb-10 text-center">Document Checklist</h2>
+            
+            <div class="flex justify-center gap-4 mb-8">
+                <button onclick="switchTab('apt')" class="doc-tab px-6 py-2 rounded-full text-sm font-bold transition tab-active" id="btn-apt">For Apartments</button>
+                <button onclick="switchTab('land')" class="doc-tab px-6 py-2 rounded-full text-sm font-bold transition tab-inactive" id="btn-land">For Land</button>
+            </div>
+
+            <div id="content-apt" class="grid md:grid-cols-2 gap-4">
+                <div class="flex items-center gap-3 p-4 bg-nexus-card rounded-lg border border-white/5">
+                    <i class="fa-solid fa-file text-nexus-green"></i> Allotment Letter (if RAJUK)
+                </div>
+                <div class="flex items-center gap-3 p-4 bg-nexus-card rounded-lg border border-white/5">
+                    <i class="fa-solid fa-file text-nexus-green"></i> Approved Plan Layout
+                </div>
+                <div class="flex items-center gap-3 p-4 bg-nexus-card rounded-lg border border-white/5">
+                    <i class="fa-solid fa-file text-nexus-green"></i> Sale Permission
+                </div>
+                <div class="flex items-center gap-3 p-4 bg-nexus-card rounded-lg border border-white/5">
+                    <i class="fa-solid fa-file text-nexus-green"></i> Occupancy Certificate
+                </div>
+            </div>
+
+            <div id="content-land" class="hidden grid md:grid-cols-2 gap-4">
+                <div class="flex items-center gap-3 p-4 bg-nexus-card rounded-lg border border-white/5">
+                    <i class="fa-solid fa-map text-nexus-green"></i> CS, SA, RS, BS Khatiyan
+                </div>
+                <div class="flex items-center gap-3 p-4 bg-nexus-card rounded-lg border border-white/5">
+                    <i class="fa-solid fa-map text-nexus-green"></i> Mutation Porcha
+                </div>
+                <div class="flex items-center gap-3 p-4 bg-nexus-card rounded-lg border border-white/5">
+                    <i class="fa-solid fa-map text-nexus-green"></i> DCR (Duplicate Carbon Receipt)
+                </div>
+                <div class="flex items-center gap-3 p-4 bg-nexus-card rounded-lg border border-white/5">
+                    <i class="fa-solid fa-map text-nexus-green"></i> Mouza Map
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-nexus-dark text-center">
+        <div class="max-w-[800px] mx-auto">
+            <i class="fa-solid fa-city text-5xl text-nexus-gray mb-6"></i>
+            <h2 class="font-head text-2xl font-bold mb-4">Authority Approval</h2>
+            <p class="text-nexus-gray mb-8">
+                Buying in Dhaka (RAJUK) or Chittagong (CDA) requires specific "Sale Permission" and "Mutation" processes. Our team handles the liaison with government offices so you don't have to.
+            </p>
+            <div class="flex justify-center gap-4">
+                <span class="px-4 py-1 border border-white/10 rounded text-xs text-gray-400">RAJUK</span>
+                <span class="px-4 py-1 border border-white/10 rounded text-xs text-gray-400">CDA</span>
+                <span class="px-4 py-1 border border-white/10 rounded text-xs text-gray-400">NHA</span>
+                <span class="px-4 py-1 border border-white/10 rounded text-xs text-gray-400">Cantonment Board</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-[1200px] mx-auto">
+            <h2 class="font-head text-3xl font-bold mb-10 text-center">Legal Panel</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-nexus-card p-6 rounded-2xl border border-white/5 text-center">
+                    <div class="w-24 h-24 bg-gray-700 rounded-full mx-auto mb-4 overflow-hidden">
+                        <img src="https://randomuser.me/api/portraits/men/55.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-white">Adv. Rahman Khan</h4>
+                    <p class="text-nexus-green text-xs uppercase font-bold mb-2">Supreme Court</p>
+                    <p class="text-xs text-nexus-gray">Specialist in Land Disputes & Vetting.</p>
+                </div>
+                <div class="bg-nexus-card p-6 rounded-2xl border border-white/5 text-center">
+                    <div class="w-24 h-24 bg-gray-700 rounded-full mx-auto mb-4 overflow-hidden">
+                        <img src="https://randomuser.me/api/portraits/women/42.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-white">Barrister Sarah Ali</h4>
+                    <p class="text-nexus-green text-xs uppercase font-bold mb-2">Corporate Law</p>
+                    <p class="text-xs text-nexus-gray">Expert in Developer Agreements (JV).</p>
+                </div>
+                <div class="bg-nexus-card p-6 rounded-2xl border border-white/5 text-center">
+                    <div class="w-24 h-24 bg-gray-700 rounded-full mx-auto mb-4 overflow-hidden">
+                        <img src="https://randomuser.me/api/portraits/men/12.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-white">Adv. Kamal Hossain</h4>
+                    <p class="text-nexus-green text-xs uppercase font-bold mb-2">District Court</p>
+                    <p class="text-xs text-nexus-gray">Handling Registration & Mutation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-dark">
+        <div class="max-w-[800px] mx-auto">
+            <h2 class="font-head text-2xl font-bold mb-8 text-center">Legal FAQ</h2>
+            <div class="space-y-4">
+                <details class="bg-nexus-card p-5 rounded-xl border border-white/5 cursor-pointer group">
+                    <summary class="font-bold text-white flex justify-between">What is a Non-Encumbrance Certificate? <i class="fa-solid fa-chevron-down group-open:rotate-180 transition"></i></summary>
+                    <p class="text-sm text-nexus-gray mt-3">An NEC certifies that the property is free from any legal dues, mortgages, or court cases. It usually covers a search period of 12 years.</p>
+                </details>
+                <details class="bg-nexus-card p-5 rounded-xl border border-white/5 cursor-pointer group">
+                    <summary class="font-bold text-white flex justify-between">Why is Mutation important? <i class="fa-solid fa-chevron-down group-open:rotate-180 transition"></i></summary>
+                    <p class="text-sm text-nexus-gray mt-3">Mutation updates the government record of ownership. Without it, you cannot pay land tax in your name or sell the property later.</p>
+                </details>
+                <details class="bg-nexus-card p-5 rounded-xl border border-white/5 cursor-pointer group">
+                    <summary class="font-bold text-white flex justify-between">Is 'Power of Attorney' risky? <i class="fa-solid fa-chevron-down group-open:rotate-180 transition"></i></summary>
+                    <p class="text-sm text-nexus-gray mt-3">Yes, if not specific. We recommend giving only "Irrevocable Power of Attorney" for development purposes with strict clauses protecting the landowner.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 text-center">
+        <div class="max-w-[600px] mx-auto">
+            <h2 class="font-head text-3xl font-bold mb-4">Secure Your Investment</h2>
+            <p class="text-nexus-gray mb-8">Don't sign any deed without a lawyer's review. Book a consultation today.</p>
+            <a href="contact.html" class="bg-nexus-green text-black px-10 py-4 rounded-full font-bold hover:bg-white transition shadow-lg shadow-nexus-green/30">Book Consultation</a>
+        </div>
+    </section>
+
+    <footer class="pt-20 pb-10 px-6 bg-nexus-dark border-t border-white/5">
+        <div class="max-w-[1400px] mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 mb-6">
+                    <div class="w-8 h-8 bg-nexus-green rounded-full flex items-center justify-center text-black font-bold">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                    <span class="font-head font-bold text-xl">NEXUS.</span>
+                </a>
+                <p class="text-nexus-gray text-sm leading-relaxed">
+                    Simplifying real estate in Bangladesh through technology, transparency, and trust.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-white mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-nexus-gray">
+                    <li><a href="search.html" class="hover:text-nexus-green transition">Buy Property</a></li>
+                    <li><a href="sell.html" class="hover:text-nexus-green transition">Sell Property</a></li>
+                    <li><a href="legal.html" class="hover:text-nexus-green transition">Legal Services</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-white mb-6">Support</h4>
+                <ul class="space-y-3 text-sm text-nexus-gray">
+                    <li><a href="contact.html" class="hover:text-nexus-green transition">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-nexus-green transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-nexus-green transition">Terms of Use</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-white mb-6">Contact</h4>
+                <ul class="space-y-4 text-sm text-nexus-gray">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-location-dot mt-1 text-nexus-green"></i> Banani, Dhaka-1213</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-nexus-green"></i> +880 1700-000000</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-white/5 pt-8 text-center text-xs text-nexus-gray">
+            © 2026 Nexus Properties Ltd. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Fee Calculator
+        function calculateFees() {
+            const value = parseFloat(document.getElementById('deedValue').value);
+            if(!value || value <= 0) return;
+
+            // Simplified Fee Structure for Demo
+            const reg = value * 0.01; // 1%
+            const stamp = value * 0.015; // 1.5%
+            const local = value * 0.03; // 3%
+            const vat = value * 0.015; // 1.5%
+            const total = reg + stamp + local + vat;
+
+            // Format Currency
+            function format(v) { return "৳ " + v.toLocaleString(); }
+
+            document.getElementById('regFee').innerText = format(reg);
+            document.getElementById('stampDuty').innerText = format(stamp);
+            document.getElementById('localTax').innerText = format(local);
+            document.getElementById('vatTax').innerText = format(vat);
+            document.getElementById('totalCost').innerText = format(total);
+        }
+
+        // 2. Tab Switcher
+        function switchTab(type) {
+            // Hide Content
+            document.getElementById('content-apt').classList.add('hidden');
+            document.getElementById('content-land').classList.add('hidden');
+            
+            // Show Target
+            document.getElementById('content-' + type).classList.remove('hidden');
+            document.getElementById('content-' + type).classList.add('grid');
+
+            // Toggle Buttons
+            const btnApt = document.getElementById('btn-apt');
+            const btnLand = document.getElementById('btn-land');
+
+            if(type === 'apt') {
+                btnApt.classList.add('tab-active'); btnApt.classList.remove('tab-inactive');
+                btnLand.classList.add('tab-inactive'); btnLand.classList.remove('tab-active');
+            } else {
+                btnLand.classList.add('tab-active'); btnLand.classList.remove('tab-inactive');
+                btnApt.classList.add('tab-inactive'); btnApt.classList.remove('tab-active');
+            }
+        }
+    </script>
+
+</body>
+</html>

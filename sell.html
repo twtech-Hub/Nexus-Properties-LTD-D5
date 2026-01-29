@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell with Nexus | Vendor Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nexus: {
+                            black: '#050505',
+                            dark: '#121212',
+                            card: '#1A1A1A',
+                            green: '#10B981',
+                            gray: '#A1A1AA'
+                        }
+                    },
+                    fontFamily: {
+                        head: ['"Space Grotesk"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass { background: rgba(26, 26, 26, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .gradient-text { background: linear-gradient(to right, #ffffff, #9ca3af); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        /* Custom Radio Button styling */
+        .radio-hidden:checked + label {
+            background-color: #10B981;
+            color: black;
+            border-color: #10B981;
+        }
+    </style>
+</head>
+<body class="bg-nexus-black text-white font-body antialiased">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 border-b border-white/5 bg-nexus-black/90 backdrop-blur-md">
+        <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 bg-nexus-green rounded-full flex items-center justify-center text-black font-bold text-xl">
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+                <span class="font-head font-bold text-2xl tracking-tight">NEXUS<span class="text-nexus-green">.</span></span>
+            </a>
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-medium text-nexus-gray">
+                <li><a href="index.html" class="hover:text-nexus-green transition">Home</a></li>
+                <li><a href="search.html" class="hover:text-nexus-green transition">Properties</a></li>
+                <li><a href="projects.html" class="hover:text-nexus-green transition">New Projects</a></li>
+                <li><a href="sell.html" class="text-nexus-green border-b border-nexus-green pb-1">Sell Land</a></li>
+                <li><a href="legal.html" class="hover:text-nexus-green transition">Legal</a></li>
+                <li><a href="contact.html" class="hover:text-nexus-green transition">Contact</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <a href="#valuation" class="text-sm font-bold bg-white text-black px-4 py-2 rounded-lg hover:bg-nexus-green transition">Get Valuation</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-20 px-6 bg-nexus-dark border-b border-white/5">
+        <div class="max-w-[1200px] mx-auto text-center relative z-10">
+            <span class="text-nexus-green text-xs font-bold uppercase tracking-[0.3em] mb-4 block">Seller's Portal</span>
+            <h1 class="font-head text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                Unlock the True Value <br> of Your <span class="text-nexus-green">Asset.</span>
+            </h1>
+            <p class="text-nexus-gray max-w-2xl mx-auto text-lg mb-10">
+                Whether it's a plot in Purbachal or an apartment in Gulshan, we connect you with verified buyers and top-tier developers.
+            </p>
+            <div class="flex justify-center gap-4">
+                <a href="#valuation" class="bg-nexus-green text-black px-8 py-3 rounded-full font-bold hover:bg-white transition">Instant Valuation</a>
+                <a href="#jv-section" class="border border-white/20 text-white px-8 py-3 rounded-full font-bold hover:border-nexus-green hover:text-nexus-green transition">Developer Partnership</a>
+            </div>
+        </div>
+        <div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10 pointer-events-none"></div>
+    </header>
+
+    <section id="valuation" class="py-24 px-6 bg-nexus-black">
+        <div class="max-w-[1000px] mx-auto bg-nexus-card border border-white/10 rounded-3xl p-10 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-nexus-green/10 rounded-full blur-3xl"></div>
+            
+            <h2 class="font-head text-3xl font-bold mb-2 text-center">AI Price Estimator</h2>
+            <p class="text-nexus-gray text-center text-sm mb-10">Based on recent transaction data in your area.</p>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-xs font-bold text-nexus-gray uppercase mb-2">Location</label>
+                        <select id="locInput" class="w-full bg-nexus-dark border border-white/10 rounded-xl p-4 text-white focus:border-nexus-green outline-none appearance-none">
+                            <option value="25000">Gulshan (Premium)</option>
+                            <option value="20000">Banani</option>
+                            <option value="12000">Bashundhara R/A</option>
+                            <option value="8000">Uttara</option>
+                            <option value="6000">Mirpur</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-nexus-gray uppercase mb-2">Property Type</label>
+                        <div class="flex gap-2">
+                            <input type="radio" name="pType" id="typeApt" value="1" class="radio-hidden hidden" checked onchange="updateLabel('sft')">
+                            <label for="typeApt" class="flex-1 text-center py-3 rounded-xl border border-white/10 cursor-pointer font-bold text-sm text-nexus-gray transition hover:text-white">Apartment</label>
+                            
+                            <input type="radio" name="pType" id="typeLand" value="720" class="radio-hidden hidden" onchange="updateLabel('katha')">
+                            <label for="typeLand" class="flex-1 text-center py-3 rounded-xl border border-white/10 cursor-pointer font-bold text-sm text-nexus-gray transition hover:text-white">Land</label>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-nexus-gray uppercase mb-2">Size (<span id="unitLabel">Sq Ft</span>)</label>
+                        <input type="number" id="sizeInput" class="w-full bg-nexus-dark border border-white/10 rounded-xl p-4 text-white focus:border-nexus-green outline-none" placeholder="e.g. 2000">
+                    </div>
+                    <button onclick="calculateValue()" class="w-full bg-white text-black font-bold py-4 rounded-xl hover:bg-nexus-green transition shadow-lg shadow-nexus-green/20">Calculate Estimate</button>
+                </div>
+
+                <div class="bg-nexus-dark rounded-2xl p-8 flex flex-col justify-center text-center border border-white/5">
+                    <i class="fa-solid fa-chart-line text-4xl text-nexus-green mb-4"></i>
+                    <p class="text-nexus-gray text-xs uppercase tracking-widest mb-2">Estimated Market Value</p>
+                    <h3 class="font-head text-5xl font-bold text-white mb-2" id="resultValue">৳ 0</h3>
+                    <p class="text-xs text-nexus-gray italic opacity-60">*Estimates are subject to physical inspection.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-dark border-t border-white/5">
+        <div class="max-w-[1200px] mx-auto text-center">
+            <h2 class="font-head text-3xl font-bold mb-16">How do you want to sell?</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-nexus-black border border-white/10 p-10 rounded-3xl hover:border-nexus-green transition group text-left">
+                    <div class="w-16 h-16 bg-nexus-card rounded-full flex items-center justify-center text-2xl text-white mb-6 group-hover:bg-nexus-green group-hover:text-black transition">
+                        <i class="fa-solid fa-handshake-simple"></i>
+                    </div>
+                    <h3 class="font-head text-2xl font-bold text-white mb-2">Outright Sale</h3>
+                    <p class="text-nexus-gray mb-6">Quick cash liquidity. We find a buyer, handle the deed transfer, and ensure you get paid securely via Pay Order.</p>
+                    <ul class="space-y-3 mb-8 text-sm text-nexus-gray">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-nexus-green"></i> 30-Day Closing Target</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-nexus-green"></i> Verified Buyer Database</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-nexus-green"></i> Hassle-free Paperwork</li>
+                    </ul>
+                    <a href="#contact" class="text-nexus-green font-bold text-sm hover:underline">Start Process <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                </div>
+
+                <div class="bg-nexus-black border border-white/10 p-10 rounded-3xl hover:border-nexus-green transition group text-left" id="jv-section">
+                    <div class="w-16 h-16 bg-nexus-card rounded-full flex items-center justify-center text-2xl text-white mb-6 group-hover:bg-nexus-green group-hover:text-black transition">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <h3 class="font-head text-2xl font-bold text-white mb-2">Joint Venture (JV)</h3>
+                    <p class="text-nexus-gray mb-6">Partner with a Tier-1 developer. You provide the land; we build the structure. You get 50% of the apartments.</p>
+                    <ul class="space-y-3 mb-8 text-sm text-nexus-gray">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-nexus-green"></i> High Signing Money</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-nexus-green"></i> 50-50 Ratio Sharing</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-nexus-green"></i> Asset Appreciation</li>
+                    </ul>
+                    <a href="#contact" class="text-nexus-green font-bold text-sm hover:underline">Request Proposal <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-[1400px] mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div class="relative">
+                <div class="absolute -top-4 -left-4 w-24 h-24 border-t-2 border-l-2 border-nexus-green"></div>
+                <img src="https://images.unsplash.com/photo-1590486803833-1c5dc8ddd4c8?q=80&w=800" class="w-full rounded-2xl grayscale hover:grayscale-0 transition duration-700">
+                <div class="absolute -bottom-4 -right-4 w-24 h-24 border-b-2 border-r-2 border-nexus-green"></div>
+            </div>
+            <div>
+                <span class="text-nexus-green text-xs font-bold uppercase tracking-widest mb-2 block">Landowners' Favorite</span>
+                <h2 class="font-head text-4xl font-bold mb-6">Why Choose Joint Venture?</h2>
+                <p class="text-nexus-gray leading-relaxed mb-6">
+                    In Dhaka, selling land outright incurs Capital Gains Tax (15-20%). A Joint Venture allows you to bypass immediate tax hits and gain an asset (apartments) that appreciates over time.
+                </p>
+                <div class="bg-nexus-card border-l-4 border-nexus-green p-6 rounded-r-xl">
+                    <p class="text-white font-bold text-lg mb-1">Nexus Advantage</p>
+                    <p class="text-sm text-nexus-gray">We only partner with REHAB member developers who have a 100% completion track record.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-dark">
+        <div class="max-w-[1200px] mx-auto">
+            <h2 class="font-head text-3xl font-bold mb-16 text-center">The Selling Roadmap</h2>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center relative">
+                    <div class="w-12 h-12 bg-nexus-green rounded-full flex items-center justify-center text-black font-bold text-xl mx-auto mb-4 relative z-10">1</div>
+                    <div class="hidden md:block absolute top-6 left-1/2 w-full h-0.5 bg-white/10"></div>
+                    <h4 class="font-bold text-white mb-2">Consultation</h4>
+                    <p class="text-xs text-nexus-gray">Site visit & document audit.</p>
+                </div>
+                <div class="text-center relative">
+                    <div class="w-12 h-12 bg-nexus-card border border-white/20 rounded-full flex items-center justify-center text-white font-bold text-xl mx-auto mb-4 relative z-10">2</div>
+                    <div class="hidden md:block absolute top-6 left-1/2 w-full h-0.5 bg-white/10"></div>
+                    <h4 class="font-bold text-white mb-2">Valuation</h4>
+                    <p class="text-xs text-nexus-gray">Fixing the asking price.</p>
+                </div>
+                <div class="text-center relative">
+                    <div class="w-12 h-12 bg-nexus-card border border-white/20 rounded-full flex items-center justify-center text-white font-bold text-xl mx-auto mb-4 relative z-10">3</div>
+                    <div class="hidden md:block absolute top-6 left-1/2 w-full h-0.5 bg-white/10"></div>
+                    <h4 class="font-bold text-white mb-2">Marketing</h4>
+                    <p class="text-xs text-nexus-gray">Listing on premium networks.</p>
+                </div>
+                <div class="text-center relative">
+                    <div class="w-12 h-12 bg-nexus-card border border-white/20 rounded-full flex items-center justify-center text-white font-bold text-xl mx-auto mb-4 relative z-10">4</div>
+                    <h4 class="font-bold text-white mb-2">Closing</h4>
+                    <p class="text-xs text-nexus-gray">Deed registration & payment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-[1000px] mx-auto bg-nexus-card border border-white/5 rounded-3xl p-10">
+            <div class="text-center mb-10">
+                <h2 class="font-head text-3xl font-bold mb-4">Required Documents</h2>
+                <p class="text-nexus-gray">To list your property, you need a clean paper trail.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="p-4 bg-nexus-dark rounded-xl border border-white/5">
+                    <i class="fa-solid fa-file-signature text-2xl text-nexus-green mb-3"></i>
+                    <p class="text-sm font-bold text-white">Title Deed</p>
+                </div>
+                <div class="p-4 bg-nexus-dark rounded-xl border border-white/5">
+                    <i class="fa-solid fa-file-contract text-2xl text-nexus-green mb-3"></i>
+                    <p class="text-sm font-bold text-white">Via Deed</p>
+                </div>
+                <div class="p-4 bg-nexus-dark rounded-xl border border-white/5">
+                    <i class="fa-solid fa-stamp text-2xl text-nexus-green mb-3"></i>
+                    <p class="text-sm font-bold text-white">Mutation</p>
+                </div>
+                <div class="p-4 bg-nexus-dark rounded-xl border border-white/5">
+                    <i class="fa-solid fa-receipt text-2xl text-nexus-green mb-3"></i>
+                    <p class="text-sm font-bold text-white">Khajna (Rent)</p>
+                </div>
+                <div class="p-4 bg-nexus-dark rounded-xl border border-white/5">
+                    <i class="fa-solid fa-map text-2xl text-nexus-green mb-3"></i>
+                    <p class="text-sm font-bold text-white">City Corp Tax</p>
+                </div>
+                <div class="p-4 bg-nexus-dark rounded-xl border border-white/5">
+                    <i class="fa-solid fa-id-card text-2xl text-nexus-green mb-3"></i>
+                    <p class="text-sm font-bold text-white">NID Copy</p>
+                </div>
+                <div class="p-4 bg-nexus-dark rounded-xl border border-white/5">
+                    <i class="fa-solid fa-camera text-2xl text-nexus-green mb-3"></i>
+                    <p class="text-sm font-bold text-white">Photos</p>
+                </div>
+                <div class="p-4 bg-nexus-dark rounded-xl border border-white/5">
+                    <i class="fa-solid fa-diagram-project text-2xl text-nexus-green mb-3"></i>
+                    <p class="text-sm font-bold text-white">Floor Plan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-dark border-y border-white/5">
+        <div class="max-w-[1200px] mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <h2 class="font-head text-3xl font-bold mb-6">Premium Exposure</h2>
+                <p class="text-nexus-gray leading-relaxed mb-6">
+                    We don't just put a "To-Let" sign. We treat your property like a product launch.
+                </p>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-3 text-sm text-white">
+                        <span class="w-8 h-8 rounded-full bg-nexus-green/20 flex items-center justify-center text-nexus-green"><i class="fa-solid fa-drone"></i></span>
+                        Drone Videography
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-white">
+                        <span class="w-8 h-8 rounded-full bg-nexus-green/20 flex items-center justify-center text-nexus-green"><i class="fa-solid fa-vr-cardboard"></i></span>
+                        3D Virtual Tours
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-white">
+                        <span class="w-8 h-8 rounded-full bg-nexus-green/20 flex items-center justify-center text-nexus-green"><i class="fa-solid fa-envelope"></i></span>
+                        Email Blast to 5000+ Investors
+                    </li>
+                </ul>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=400" class="w-full h-40 object-cover rounded-xl grayscale hover:grayscale-0 transition">
+                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=400" class="w-full h-40 object-cover rounded-xl grayscale hover:grayscale-0 transition mt-8">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-[1400px] mx-auto text-center mb-12">
+            <h2 class="font-head text-3xl font-bold">Recent Success</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8 max-w-[1200px] mx-auto">
+            <div class="bg-nexus-card p-6 rounded-2xl border border-white/5">
+                <p class="text-xs text-nexus-green font-bold uppercase mb-2">Sold in 14 Days</p>
+                <h4 class="font-bold text-white mb-2">Banani Plot (5 Katha)</h4>
+                <p class="text-nexus-gray text-sm">"Nexus handled the mutation issues and found a cash buyer."</p>
+                <p class="text-xs text-white font-bold mt-4">- Mr. Azim</p>
+            </div>
+            <div class="bg-nexus-card p-6 rounded-2xl border border-white/5">
+                <p class="text-xs text-nexus-green font-bold uppercase mb-2">Signed JV Deal</p>
+                <h4 class="font-bold text-white mb-2">Uttara Sector 3</h4>
+                <p class="text-nexus-gray text-sm">"Partnered with a top developer. Got 50% share + 2Cr signing money."</p>
+                <p class="text-xs text-white font-bold mt-4">- Mrs. Chowdhury</p>
+            </div>
+            <div class="bg-nexus-card p-6 rounded-2xl border border-white/5">
+                <p class="text-xs text-nexus-green font-bold uppercase mb-2">Leased</p>
+                <h4 class="font-bold text-white mb-2">Gulshan Commercial</h4>
+                <p class="text-nexus-gray text-sm">"Rented out 3 floors to an MNC within a month."</p>
+                <p class="text-xs text-white font-bold mt-4">- Mr. Khan</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-dark">
+        <div class="max-w-[800px] mx-auto">
+            <h2 class="font-head text-3xl font-bold text-center mb-10">Seller FAQ</h2>
+            <div class="space-y-4">
+                <details class="bg-nexus-card p-5 rounded-xl border border-white/5 cursor-pointer group">
+                    <summary class="font-bold text-white flex justify-between">What is your commission rate? <i class="fa-solid fa-chevron-down group-open:rotate-180 transition"></i></summary>
+                    <p class="text-sm text-nexus-gray mt-3">We charge a standard 2% to 3% brokerage fee on the total transaction value, payable only after successful registration.</p>
+                </details>
+                <details class="bg-nexus-card p-5 rounded-xl border border-white/5 cursor-pointer group">
+                    <summary class="font-bold text-white flex justify-between">Do I need to pay upfront? <i class="fa-solid fa-chevron-down group-open:rotate-180 transition"></i></summary>
+                    <p class="text-sm text-nexus-gray mt-3">No. Listing, marketing, and photography are free. We only earn when you sell.</p>
+                </details>
+                <details class="bg-nexus-card p-5 rounded-xl border border-white/5 cursor-pointer group">
+                    <summary class="font-bold text-white flex justify-between">Can you help with mutation? <i class="fa-solid fa-chevron-down group-open:rotate-180 transition"></i></summary>
+                    <p class="text-sm text-nexus-gray mt-3">Yes, our legal team can assist in updating mutation and paying outstanding land taxes before the sale.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 px-6">
+        <div class="max-w-[800px] mx-auto bg-gradient-to-br from-nexus-card to-black border border-white/10 p-10 rounded-3xl">
+            <h2 class="font-head text-3xl font-bold mb-2 text-center">List Your Property</h2>
+            <p class="text-nexus-gray text-center mb-8">Submit details below. An agent will contact you within 24 hours.</p>
+            
+            <form class="space-y-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold text-nexus-gray uppercase mb-2">Owner Name</label>
+                        <input type="text" class="w-full bg-nexus-dark border border-white/10 rounded-xl p-3 text-white focus:border-nexus-green outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-nexus-gray uppercase mb-2">Phone Number</label>
+                        <input type="text" class="w-full bg-nexus-dark border border-white/10 rounded-xl p-3 text-white focus:border-nexus-green outline-none">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-bold text-nexus-gray uppercase mb-2">Property Address</label>
+                    <input type="text" class="w-full bg-nexus-dark border border-white/10 rounded-xl p-3 text-white focus:border-nexus-green outline-none">
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold text-nexus-gray uppercase mb-2">Intent</label>
+                        <select class="w-full bg-nexus-dark border border-white/10 rounded-xl p-3 text-white focus:border-nexus-green outline-none">
+                            <option>Sell Outright</option>
+                            <option>Joint Venture</option>
+                            <option>Rent/Lease</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-nexus-gray uppercase mb-2">Asking Price (Approx)</label>
+                        <input type="text" class="w-full bg-nexus-dark border border-white/10 rounded-xl p-3 text-white focus:border-nexus-green outline-none">
+                    </div>
+                </div>
+
+                <button class="w-full bg-nexus-green text-black font-bold py-4 rounded-xl hover:bg-white transition shadow-lg shadow-nexus-green/20">Submit Listing</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 text-center border-t border-white/5 bg-nexus-dark">
+        <h2 class="font-head text-2xl font-bold mb-4">Not ready to sell?</h2>
+        <p class="text-nexus-gray mb-6">Talk to our legal consultant for a property health check.</p>
+        <a href="contact.html" class="inline-block border-b border-nexus-green text-nexus-green font-bold pb-1 hover:text-white transition">Book Legal Consult</a>
+    </section>
+
+    <footer class="pt-20 pb-10 px-6 bg-nexus-black border-t border-white/5">
+        <div class="max-w-[1400px] mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 mb-6">
+                    <div class="w-8 h-8 bg-nexus-green rounded-full flex items-center justify-center text-black font-bold">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                    <span class="font-head font-bold text-xl">NEXUS.</span>
+                </a>
+                <p class="text-nexus-gray text-sm leading-relaxed">
+                    Simplifying real estate in Bangladesh through technology, transparency, and trust.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-white mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-nexus-gray">
+                    <li><a href="search.html" class="hover:text-nexus-green transition">Buy Property</a></li>
+                    <li><a href="sell.html" class="hover:text-nexus-green transition">Sell Property</a></li>
+                    <li><a href="projects.html" class="hover:text-nexus-green transition">New Projects</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-white mb-6">Support</h4>
+                <ul class="space-y-3 text-sm text-nexus-gray">
+                    <li><a href="contact.html" class="hover:text-nexus-green transition">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-nexus-green transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-nexus-green transition">Terms of Use</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-white mb-6">Contact</h4>
+                <ul class="space-y-4 text-sm text-nexus-gray">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-location-dot mt-1 text-nexus-green"></i> Banani, Dhaka-1213</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-nexus-green"></i> +880 1700-000000</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-white/5 pt-8 text-center text-xs text-nexus-gray">
+            © 2026 Nexus Properties Ltd. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Update Label based on Radio (Sqft vs Katha)
+        function updateLabel(unit) {
+            const label = document.getElementById('unitLabel');
+            if(unit === 'katha') {
+                label.innerText = 'Katha';
+            } else {
+                label.innerText = 'Sq Ft';
+            }
+        }
+
+        // Calculate Value
+        function calculateValue() {
+            const locRate = parseInt(document.getElementById('locInput').value);
+            const size = parseFloat(document.getElementById('sizeInput').value);
+            const isLand = document.getElementById('typeLand').checked;
+            const resultDisplay = document.getElementById('resultValue');
+
+            if (!size || size <= 0) {
+                resultDisplay.innerText = "Invalid Size";
+                return;
+            }
+
+            let total = 0;
+
+            if (isLand) {
+                // Land logic: Rate in dropdown is per sqft for apt, so we multiplier it heavily for land
+                // Rough estimate: Land per katha in Gulshan ~ 6-8 Crore. 
+                // Using a multiplier relative to the APT rate to simplify demo.
+                // 1 Katha = 720 sft. 
+                // Land Value per Katha approx = Apt Rate * 2500 (just for demo logic)
+                const kathaRate = locRate * 2500; 
+                total = size * kathaRate;
+            } else {
+                // Apartment logic: Rate * Size
+                total = size * locRate;
+            }
+
+            // Formatting
+            if (total >= 10000000) {
+                resultDisplay.innerText = "৳ " + (total / 10000000).toFixed(2) + " Crore";
+            } else {
+                resultDisplay.innerText = "৳ " + (total / 100000).toFixed(2) + " Lac";
+            }
+        }
+    </script>
+
+</body>
+</html>

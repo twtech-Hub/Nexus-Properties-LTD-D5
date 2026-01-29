@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Projects | Nexus Properties</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nexus: {
+                            black: '#050505',
+                            dark: '#121212',
+                            card: '#1A1A1A',
+                            green: '#10B981',
+                            gray: '#A1A1AA'
+                        }
+                    },
+                    fontFamily: {
+                        head: ['"Space Grotesk"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass { background: rgba(26, 26, 26, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; opacity: 0; }
+        @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(20px); } }
+        /* Custom Progress Bar Animation */
+        .progress-fill { transition: width 1.5s ease-out; }
+    </style>
+</head>
+<body class="bg-nexus-black text-white font-body antialiased">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 border-b border-white/5 bg-nexus-black/90 backdrop-blur-md">
+        <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 bg-nexus-green rounded-full flex items-center justify-center text-black font-bold text-xl">
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+                <span class="font-head font-bold text-2xl tracking-tight">NEXUS<span class="text-nexus-green">.</span></span>
+            </a>
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-medium text-nexus-gray">
+                <li><a href="index.html" class="hover:text-nexus-green transition">Home</a></li>
+                <li><a href="search.html" class="hover:text-nexus-green transition">Properties</a></li>
+                <li><a href="projects.html" class="text-nexus-green border-b border-nexus-green pb-1">New Projects</a></li>
+                <li><a href="sell.html" class="hover:text-nexus-green transition">Sell Land</a></li>
+                <li><a href="legal.html" class="hover:text-nexus-green transition">Legal</a></li>
+                <li><a href="contact.html" class="hover:text-nexus-green transition">Contact</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="text-sm font-bold text-nexus-gray hover:text-white border border-white/20 px-4 py-2 rounded-lg hover:border-nexus-green transition">Brochure</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-20 px-6 bg-nexus-dark border-b border-white/5 overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-nexus-green/5 to-transparent"></div>
+        
+        <div class="max-w-[1400px] mx-auto relative z-10 text-center">
+            <span class="text-nexus-green text-xs font-bold uppercase tracking-[0.3em] mb-4 block">Developer Portfolio</span>
+            <h1 class="font-head text-5xl md:text-7xl font-bold mb-6">Building the Future <br> of <span class="text-transparent bg-clip-text bg-gradient-to-r from-nexus-green to-emerald-600">Dhaka.</span></h1>
+            <p class="text-nexus-gray max-w-2xl mx-auto text-lg mb-10">
+                Explore our curated collection of upcoming landmarks. From smart condominiums in Uttara to LEED-certified commercial towers in Tejgaon.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="filterProjects('all')" class="filter-btn bg-white text-black px-8 py-3 rounded-full font-bold text-sm hover:bg-nexus-green transition">All Projects</button>
+                <button onclick="filterProjects('ongoing')" class="filter-btn border border-white/20 text-white px-8 py-3 rounded-full font-bold text-sm hover:border-nexus-green hover:text-nexus-green transition">Ongoing</button>
+                <button onclick="filterProjects('upcoming')" class="filter-btn border border-white/20 text-white px-8 py-3 rounded-full font-bold text-sm hover:border-nexus-green hover:text-nexus-green transition">Upcoming</button>
+                <button onclick="filterProjects('ready')" class="filter-btn border border-white/20 text-white px-8 py-3 rounded-full font-bold text-sm hover:border-nexus-green hover:text-nexus-green transition">Ready</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-24 px-6 bg-nexus-black">
+        <div class="max-w-[1400px] mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div class="relative group cursor-pointer overflow-hidden rounded-3xl">
+                <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1200" class="w-full h-[600px] object-cover transition duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                <div class="absolute bottom-8 left-8">
+                    <span class="bg-nexus-green text-black px-3 py-1 text-xs font-bold rounded uppercase mb-2 inline-block">Flagship</span>
+                    <h2 class="font-head text-4xl font-bold">Nexus Tower</h2>
+                    <p class="text-nexus-gray">Tejgaon Industrial Area</p>
+                </div>
+            </div>
+            <div>
+                <h3 class="font-head text-3xl font-bold mb-6">The Vertical City</h3>
+                <p class="text-nexus-gray leading-relaxed mb-8">
+                    Set to become Dhaka's tallest residential edifice, Nexus Tower redefines luxury. Featuring a 3-story sky atrium, private helipad, and integrated smart-home AI for every unit.
+                </p>
+                
+                <div class="grid grid-cols-2 gap-8 mb-10 border-t border-white/10 pt-8">
+                    <div>
+                        <p class="font-head text-3xl font-bold text-nexus-green">42</p>
+                        <p class="text-xs text-nexus-gray uppercase tracking-widest">Stories</p>
+                    </div>
+                    <div>
+                        <p class="font-head text-3xl font-bold text-nexus-green">2028</p>
+                        <p class="text-xs text-nexus-gray uppercase tracking-widest">Completion</p>
+                    </div>
+                    <div>
+                        <p class="font-head text-3xl font-bold text-nexus-green">120</p>
+                        <p class="text-xs text-nexus-gray uppercase tracking-widest">Units</p>
+                    </div>
+                    <div>
+                        <p class="font-head text-3xl font-bold text-nexus-green">60%</p>
+                        <p class="text-xs text-nexus-gray uppercase tracking-widest">Sold</p>
+                    </div>
+                </div>
+
+                <a href="contact.html" class="inline-flex items-center gap-2 text-nexus-green font-bold hover:underline">Download Brochure <i class="fa-solid fa-download"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-dark">
+        <div class="max-w-[1400px] mx-auto">
+            <h2 class="font-head text-3xl font-bold mb-12">Project Portfolio</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8" id="projectGrid">
+                
+                <div class="bg-nexus-card border border-white/5 rounded-2xl overflow-hidden group project-card ongoing">
+                    <div class="relative h-64 overflow-hidden">
+                        <span class="absolute top-4 right-4 bg-yellow-500 text-black text-[10px] font-bold px-3 py-1 rounded uppercase">Ongoing</span>
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-head text-xl font-bold mb-1 group-hover:text-nexus-green transition">Gulshan Heights</h4>
+                        <p class="text-xs text-nexus-gray mb-4">Road 90, Gulshan 2</p>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between text-xs font-bold text-nexus-gray mb-1">
+                                <span>Construction Progress</span>
+                                <span class="text-white">75%</span>
+                            </div>
+                            <div class="w-full bg-nexus-dark h-2 rounded-full overflow-hidden">
+                                <div class="bg-nexus-green h-full progress-fill" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <a href="details.html" class="text-sm font-bold text-white hover:text-nexus-green">View Details <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+
+                <div class="bg-nexus-card border border-white/5 rounded-2xl overflow-hidden group project-card upcoming">
+                    <div class="relative h-64 overflow-hidden">
+                        <span class="absolute top-4 right-4 bg-blue-500 text-white text-[10px] font-bold px-3 py-1 rounded uppercase">Upcoming</span>
+                        <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-head text-xl font-bold mb-1 group-hover:text-nexus-green transition">Banani Corporate Hub</h4>
+                        <p class="text-xs text-nexus-gray mb-4">Kemal Ataturk Ave, Banani</p>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between text-xs font-bold text-nexus-gray mb-1">
+                                <span>Construction Progress</span>
+                                <span class="text-white">10%</span>
+                            </div>
+                            <div class="w-full bg-nexus-dark h-2 rounded-full overflow-hidden">
+                                <div class="bg-nexus-green h-full progress-fill" style="width: 10%"></div>
+                            </div>
+                        </div>
+                        <a href="details.html" class="text-sm font-bold text-white hover:text-nexus-green">View Details <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+
+                <div class="bg-nexus-card border border-white/5 rounded-2xl overflow-hidden group project-card ready">
+                    <div class="relative h-64 overflow-hidden">
+                        <span class="absolute top-4 right-4 bg-nexus-green text-black text-[10px] font-bold px-3 py-1 rounded uppercase">Ready</span>
+                        <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-head text-xl font-bold mb-1 group-hover:text-nexus-green transition">Uttara Lakeview</h4>
+                        <p class="text-xs text-nexus-gray mb-4">Sector 4, Uttara</p>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between text-xs font-bold text-nexus-gray mb-1">
+                                <span>Construction Progress</span>
+                                <span class="text-white">100%</span>
+                            </div>
+                            <div class="w-full bg-nexus-dark h-2 rounded-full overflow-hidden">
+                                <div class="bg-nexus-green h-full progress-fill" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <a href="details.html" class="text-sm font-bold text-white hover:text-nexus-green">View Details <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+
+                <div class="bg-nexus-card border border-white/5 rounded-2xl overflow-hidden group project-card ongoing">
+                    <div class="relative h-64 overflow-hidden">
+                        <span class="absolute top-4 right-4 bg-yellow-500 text-black text-[10px] font-bold px-3 py-1 rounded uppercase">Ongoing</span>
+                        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b91d?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-head text-xl font-bold mb-1 group-hover:text-nexus-green transition">Bashundhara South</h4>
+                        <p class="text-xs text-nexus-gray mb-4">Block D, Bashundhara</p>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between text-xs font-bold text-nexus-gray mb-1">
+                                <span>Construction Progress</span>
+                                <span class="text-white">45%</span>
+                            </div>
+                            <div class="w-full bg-nexus-dark h-2 rounded-full overflow-hidden">
+                                <div class="bg-nexus-green h-full progress-fill" style="width: 45%"></div>
+                            </div>
+                        </div>
+                        <a href="details.html" class="text-sm font-bold text-white hover:text-nexus-green">View Details <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-black">
+        <div class="max-w-[1400px] mx-auto text-center mb-16">
+            <h2 class="font-head text-3xl font-bold mb-4">Choose Your Asset Class</h2>
+            <p class="text-nexus-gray">Tailored investments for different portfolio goals.</p>
+        </div>
+        
+        <div class="max-w-[1200px] mx-auto grid md:grid-cols-2 gap-8">
+            <div class="relative h-[400px] rounded-3xl overflow-hidden group cursor-pointer border border-white/10 hover:border-nexus-green transition">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800" class="w-full h-full object-cover opacity-60 group-hover:opacity-40 transition">
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <i class="fa-solid fa-house-chimney text-5xl text-white mb-4 group-hover:text-nexus-green transition"></i>
+                    <h3 class="font-head text-3xl font-bold text-white">Residential</h3>
+                    <p class="text-sm text-gray-300 mt-2">Stable Rental Yields & Family Living</p>
+                </div>
+            </div>
+            <div class="relative h-[400px] rounded-3xl overflow-hidden group cursor-pointer border border-white/10 hover:border-nexus-green transition">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800" class="w-full h-full object-cover opacity-60 group-hover:opacity-40 transition">
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <i class="fa-solid fa-briefcase text-5xl text-white mb-4 group-hover:text-nexus-green transition"></i>
+                    <h3 class="font-head text-3xl font-bold text-white">Commercial</h3>
+                    <p class="text-sm text-gray-300 mt-2">High ROI & Corporate Leasing</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-dark">
+        <div class="max-w-[1200px] mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-nexus-green text-xs font-bold uppercase tracking-widest">Smart Living</span>
+                <h2 class="font-head text-3xl font-bold mt-2">Tech-Integrated Homes</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="p-6 bg-nexus-card rounded-2xl border border-white/5 hover:border-nexus-green transition">
+                    <i class="fa-solid fa-wifi text-3xl text-nexus-green mb-4"></i>
+                    <h4 class="font-bold text-white">Smart Automation</h4>
+                    <p class="text-xs text-nexus-gray mt-2">Control lights & AC via App.</p>
+                </div>
+                <div class="p-6 bg-nexus-card rounded-2xl border border-white/5 hover:border-nexus-green transition">
+                    <i class="fa-solid fa-fingerprint text-3xl text-nexus-green mb-4"></i>
+                    <h4 class="font-bold text-white">Biometric Access</h4>
+                    <p class="text-xs text-nexus-gray mt-2">Keyless entry for all units.</p>
+                </div>
+                <div class="p-6 bg-nexus-card rounded-2xl border border-white/5 hover:border-nexus-green transition">
+                    <i class="fa-solid fa-car-battery text-3xl text-nexus-green mb-4"></i>
+                    <h4 class="font-bold text-white">EV Charging</h4>
+                    <p class="text-xs text-nexus-gray mt-2">Stations in parking basements.</p>
+                </div>
+                <div class="p-6 bg-nexus-card rounded-2xl border border-white/5 hover:border-nexus-green transition">
+                    <i class="fa-solid fa-recycle text-3xl text-nexus-green mb-4"></i>
+                    <h4 class="font-bold text-white">Eco-Friendly</h4>
+                    <p class="text-xs text-nexus-gray mt-2">Rainwater harvesting systems.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-[1400px] mx-auto text-center mb-10">
+            <h2 class="font-head text-3xl font-bold">Project Locations</h2>
+        </div>
+        <div class="h-[500px] w-full bg-gray-800 rounded-3xl overflow-hidden relative group">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14602.700345091516!2d90.4798226!3d23.7946979!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c8c4c322649b%3A0x6b0432243d47d4e4!2sPurbachal%20New%20Town%2C%20Dhaka!5e0!3m2!1sen!2sbd!4v1689654123456!5m2!1sen!2sbd" width="100%" height="100%" style="border:0; filter: invert(90%) hue-rotate(180deg);" allowfullscreen="" loading="lazy"></iframe>
+            <div class="absolute bottom-8 left-8 bg-nexus-card p-4 rounded-xl border border-white/10 shadow-xl">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="w-3 h-3 bg-nexus-green rounded-full"></span> <span class="text-xs text-white">Ongoing</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 bg-blue-500 rounded-full"></span> <span class="text-xs text-white">Upcoming</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-dark">
+        <div class="max-w-[1400px] mx-auto">
+            <h2 class="font-head text-3xl font-bold mb-10">Site Logs</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-nexus-card p-6 rounded-2xl border border-white/5 hover:border-white/20 transition">
+                    <p class="text-nexus-green text-xs font-bold mb-2">Oct 25, 2025</p>
+                    <h4 class="font-bold text-lg text-white mb-2">Nexus Tower: 20th Floor Casting</h4>
+                    <p class="text-nexus-gray text-sm">Structural work is proceeding ahead of schedule. Brickwork for lower floors has commenced.</p>
+                </div>
+                <div class="bg-nexus-card p-6 rounded-2xl border border-white/5 hover:border-white/20 transition">
+                    <p class="text-nexus-green text-xs font-bold mb-2">Oct 12, 2025</p>
+                    <h4 class="font-bold text-lg text-white mb-2">Gulshan Heights: Material Import</h4>
+                    <p class="text-nexus-gray text-sm">Imported Italian marble for the lobby has arrived at Chittagong port.</p>
+                </div>
+                <div class="bg-nexus-card p-6 rounded-2xl border border-white/5 hover:border-white/20 transition">
+                    <p class="text-nexus-green text-xs font-bold mb-2">Sep 30, 2025</p>
+                    <h4 class="font-bold text-lg text-white mb-2">Bashundhara South: Groundbreaking</h4>
+                    <p class="text-nexus-gray text-sm">Official foundation stone laying ceremony held with key investors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-[1000px] mx-auto overflow-x-auto">
+            <h2 class="font-head text-3xl font-bold mb-10 text-center">Project Specs</h2>
+            <table class="w-full text-left text-sm text-nexus-gray">
+                <thead class="bg-nexus-card text-white uppercase font-bold text-xs">
+                    <tr>
+                        <th class="p-4 rounded-tl-xl">Feature</th>
+                        <th class="p-4">Nexus Tower</th>
+                        <th class="p-4">Gulshan Heights</th>
+                        <th class="p-4 rounded-tr-xl">Bashundhara South</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-white/10">
+                    <tr>
+                        <td class="p-4 font-bold text-white">Location</td>
+                        <td class="p-4">Tejgaon</td>
+                        <td class="p-4">Gulshan 2</td>
+                        <td class="p-4">Block D</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-bold text-white">Total Floors</td>
+                        <td class="p-4">42</td>
+                        <td class="p-4">14</td>
+                        <td class="p-4">10</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-bold text-white">Apartment Size</td>
+                        <td class="p-4">4000+ sft</td>
+                        <td class="p-4">2500 sft</td>
+                        <td class="p-4">1800 sft</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-bold text-white">Generator</td>
+                        <td class="p-4 text-nexus-green">100% Backup</td>
+                        <td class="p-4 text-nexus-green">100% Backup</td>
+                        <td class="p-4">Lift/Common</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-dark border-y border-white/5">
+        <div class="max-w-[800px] mx-auto bg-nexus-card p-10 rounded-3xl border border-white/10 shadow-2xl">
+            <h2 class="font-head text-2xl font-bold text-center mb-2">Investor ROI Estimator</h2>
+            <p class="text-nexus-gray text-center text-sm mb-8">Calculate projected returns based on historical appreciation (Avg 12% p.a in Dhaka).</p>
+            
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <div>
+                    <label class="block text-xs font-bold text-nexus-gray uppercase mb-2">Investment Amount (BDT)</label>
+                    <input type="number" id="investAmt" value="10000000" class="w-full bg-nexus-black border border-white/10 rounded-lg p-3 text-white focus:border-nexus-green outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-nexus-gray uppercase mb-2">Holding Period (Years)</label>
+                    <input type="range" id="investYears" min="1" max="10" value="5" class="w-full h-1 bg-white/20 rounded-lg appearance-none cursor-pointer mt-3">
+                    <p class="text-right text-xs text-nexus-green mt-2" id="yearDisplay">5 Years</p>
+                </div>
+            </div>
+
+            <div class="text-center bg-nexus-black p-6 rounded-xl border border-white/5">
+                <p class="text-xs text-nexus-gray uppercase tracking-widest mb-1">Projected Value</p>
+                <p class="font-head text-4xl font-bold text-nexus-green" id="roiResult">৳ 1.76 Cr</p>
+                <p class="text-xs text-nexus-gray mt-2">Total Profit: <span class="text-white" id="profitVal">৳ 76 Lac</span></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 text-center">
+        <div class="max-w-[600px] mx-auto">
+            <i class="fa-solid fa-file-arrow-down text-5xl text-nexus-green mb-6"></i>
+            <h2 class="font-head text-3xl font-bold mb-4">Detailed Specifications</h2>
+            <p class="text-nexus-gray mb-8">Download the comprehensive portfolio including floor plans, material specs, and payment schedules.</p>
+            <form class="flex gap-2">
+                <input type="email" placeholder="Your Email Address" class="flex-1 bg-nexus-card border border-white/10 rounded-lg px-4 py-3 text-white focus:border-nexus-green outline-none">
+                <button class="bg-white text-black px-6 py-3 font-bold rounded-lg hover:bg-nexus-green transition">Download</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-dark">
+        <div class="max-w-[800px] mx-auto">
+            <h2 class="font-head text-2xl font-bold mb-8 text-center">Project FAQ</h2>
+            <div class="space-y-4">
+                <details class="bg-nexus-card p-4 rounded-xl border border-white/5 cursor-pointer">
+                    <summary class="font-bold text-white flex justify-between">Do you offer installment plans? <i class="fa-solid fa-chevron-down text-nexus-gray"></i></summary>
+                    <p class="text-sm text-nexus-gray mt-3">Yes, for under-construction projects, we offer interest-free installments spread over the construction period (usually 36-48 months).</p>
+                </details>
+                <details class="bg-nexus-card p-4 rounded-xl border border-white/5 cursor-pointer">
+                    <summary class="font-bold text-white flex justify-between">Is bank loan facility available? <i class="fa-solid fa-chevron-down text-nexus-gray"></i></summary>
+                    <p class="text-sm text-nexus-gray mt-3">Yes, all our projects are approved by major banks (DBBL, City Bank, IDLC). We assist with mortgage processing.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <footer class="pt-20 pb-10 px-6 bg-nexus-black border-t border-white/5">
+        <div class="max-w-[1400px] mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 mb-6">
+                    <div class="w-8 h-8 bg-nexus-green rounded-full flex items-center justify-center text-black font-bold">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                    <span class="font-head font-bold text-xl">NEXUS.</span>
+                </a>
+                <p class="text-nexus-gray text-sm leading-relaxed">
+                    Simplifying real estate in Bangladesh through technology, transparency, and trust.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-white mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-nexus-gray">
+                    <li><a href="search.html" class="hover:text-nexus-green transition">Buy Property</a></li>
+                    <li><a href="sell.html" class="hover:text-nexus-green transition">Sell Property</a></li>
+                    <li><a href="projects.html" class="hover:text-nexus-green transition">New Projects</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-white mb-6">Support</h4>
+                <ul class="space-y-3 text-sm text-nexus-gray">
+                    <li><a href="contact.html" class="hover:text-nexus-green transition">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-nexus-green transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-nexus-green transition">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-white mb-6">Contact</h4>
+                <ul class="space-y-4 text-sm text-nexus-gray">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-location-dot mt-1 text-nexus-green"></i> Banani, Dhaka-1213</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-nexus-green"></i> +880 1700-000000</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-white/5 pt-8 text-center text-xs text-nexus-gray">
+            © 2026 Nexus Properties Ltd. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Project Filtering
+        function filterProjects(category) {
+            const cards = document.querySelectorAll('.project-card');
+            const btns = document.querySelectorAll('.filter-btn');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'block';
+                    card.classList.add('fade-in');
+                } else {
+                    card.style.display = 'none';
+                    card.classList.remove('fade-in');
+                }
+            });
+        }
+
+        // 2. ROI Calculator
+        const investAmt = document.getElementById('investAmt');
+        const investYears = document.getElementById('investYears');
+        const yearDisplay = document.getElementById('yearDisplay');
+        const roiResult = document.getElementById('roiResult');
+        const profitVal = document.getElementById('profitVal');
+
+        function calculateROI() {
+            const principal = parseFloat(investAmt.value) || 0;
+            const years = parseFloat(investYears.value) || 1;
+            
+            yearDisplay.innerText = years + " Years";
+
+            // Compound Interest Formula A = P(1 + r)^t
+            const rate = 0.12; // 12% Annual Appreciation avg in Dhaka
+            const totalValue = principal * Math.pow((1 + rate), years);
+            const profit = totalValue - principal;
+
+            // Format Logic
+            function formatCurrency(val) {
+                if(val >= 10000000) return "৳ " + (val/10000000).toFixed(2) + " Cr";
+                if(val >= 100000) return "৳ " + (val/100000).toFixed(2) + " Lac";
+                return "৳ " + val.toLocaleString();
+            }
+
+            roiResult.innerText = formatCurrency(totalValue);
+            profitVal.innerText = formatCurrency(profit);
+        }
+
+        investAmt.addEventListener('input', calculateROI);
+        investYears.addEventListener('input', calculateROI);
+        calculateROI(); // Init
+    </script>
+
+</body>
+</html>
